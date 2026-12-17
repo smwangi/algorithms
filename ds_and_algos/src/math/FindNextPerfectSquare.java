@@ -33,15 +33,11 @@ public class FindNextPerfectSquare {
     }
 
     public static long findNextSquare(long sq) {
-        long result;
-        double d = Math.sqrt(sq);
-
-        //if your number d is a integer result will be true, if not will be -1;
-        //good luck)!
-        if ( d % 1  == 0) {
-            result = (long) Math.pow(++d, 2);
-        } else result = -1;
-
-        return result;
+        // Floating-point rounding can make a near-square look exact. Check with integer arithmetic.
+        long root = (long) Math.sqrt(sq);
+        if (root * root != sq) {
+            return -1;
+        }
+        return Math.multiplyExact(root + 1, root + 1);
     }
 }

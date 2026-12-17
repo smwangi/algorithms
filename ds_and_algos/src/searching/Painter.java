@@ -57,16 +57,18 @@ public class Painter {
         return max;
     }
     // Return sum of elements in the Array
-    static int getSum(int[] arr, int n) {
-        int total = 0;
-        for (int i = 0; i < n; i++)
+    static long getSum(int[] arr, int n) {
+        long total = 0;
+        for (int i = 0; i < n; i++) {
             total += arr[i];
+        }
         return total;
     }
     // find minimum required painters for given max len
     // which is the maximum length a painter can paint
-    static int numberOfPainters(int[] arr, int n, int maxLen) {
-        int total = 0, numPainters = 1;
+    static int numberOfPainters(int[] arr, int n, long maxLen) {
+        long total = 0;
+        int numPainters = 1;
         for (int i = 0; i < n; i++) {
             total += arr[i];
             if (total > maxLen) {
@@ -78,11 +80,18 @@ public class Painter {
         return numPainters;
     }
     static int partition(int[] arr, int n, int k) {
-        int lo = getMax(arr, n);
-        int hi = getSum(arr, n);
+        if (k < 1) {
+            throw new IllegalArgumentException("At least one painter is required");
+        }
+        if (n == 0) {
+            return 0;
+        }
+        // All boards together can exceed int even if each painter's share fits.
+        long lo = getMax(arr, n);
+        long hi = getSum(arr, n);
         
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            long mid = lo + (hi - lo) / 2;
             int requiredPainters = numberOfPainters(arr, n, mid);
             // find better optimum in lower half
             // here mid is included because we may not get anything better
@@ -94,6 +103,6 @@ public class Painter {
                 lo = mid + 1;
         }
         // required
-        return lo;
+        return Math.toIntExact(lo);
     }
 }

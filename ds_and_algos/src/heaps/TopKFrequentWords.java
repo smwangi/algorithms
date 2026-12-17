@@ -24,7 +24,11 @@ public class TopKFrequentWords {
         for (String word: words)
             freqMap.put(word,freqMap.getOrDefault(word,0)+1);
 
-        PriorityQueue<Map.Entry<String,Integer>> priorityQueue = new PriorityQueue<>((a,b) -> a.getValue() == b.getValue() ? a.getKey().compareTo(b.getKey()): b.getValue() - a.getValue());
+        PriorityQueue<Map.Entry<String, Integer>> priorityQueue = new PriorityQueue<>((a, b) -> {
+            // Counts are boxed Integers. Equal counts like 128 can be different objects.
+            int byFrequency = Integer.compare(b.getValue(), a.getValue());
+            return byFrequency == 0 ? a.getKey().compareTo(b.getKey()) : byFrequency;
+        });
 
         for(Map.Entry<String,Integer> entry: freqMap.entrySet())
             priorityQueue.offer(entry);

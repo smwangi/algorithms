@@ -61,7 +61,7 @@ public class BST {
         if (key < root.val) {
             root.left = insert(root.left, key);
         } else if (key > root.val) {
-            root.right = insert(root.left, key);
+            root.right = insert(root.right, key);
         }
         return root;
     }
@@ -81,6 +81,9 @@ public class BST {
             } else if (temp.val < key) {
                 prev = temp;
                 temp = temp.right;
+            } else {
+                // Match recursive insertion: duplicate keys leave the tree unchanged.
+                return;
             }
         }
         if (prev.val > key)

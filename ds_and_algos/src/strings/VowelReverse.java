@@ -14,7 +14,9 @@ public class VowelReverse {
     }
 
     public String reverseVowels(String s) {
-        Set<Character> characterSet = new HashSet<>(Arrays.asList('a', 'e','i','o','u'));
+        // Match both cases, but swap the original characters so "aE" becomes "Ea".
+        Set<Character> characterSet = new HashSet<>(Arrays.asList(
+                'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'));
         int l = 0,r = s.length()-1;
         char[] chars = s.toCharArray();
         while (l < r){

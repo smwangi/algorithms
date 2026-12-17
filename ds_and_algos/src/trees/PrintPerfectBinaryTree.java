@@ -1,5 +1,8 @@
 package trees;
 
+import java.util.ArrayDeque;
+import java.util.Queue;
+
 /**
  * Given a perfect binary tree, print the values of alternating left and right nodes for each level in a
  * top-down and bottom-up manner
@@ -23,6 +26,24 @@ public class PrintPerfectBinaryTree {
         //print the root node
         System.out.print(root.val+ " ");
 
-        //Create two empty queues and enqueue root's left and right child respectively.
+        if (root.isLeaf()) {
+            return;
+        }
+        // Mirror the enqueue order so each pair is equally far from its outer edge.
+        Queue<TreeNode> left = new ArrayDeque<>();
+        Queue<TreeNode> right = new ArrayDeque<>();
+        left.add(root.left);
+        right.add(root.right);
+        while (!left.isEmpty()) {
+            TreeNode a = left.remove();
+            TreeNode b = right.remove();
+            System.out.print(a.val + " " + b.val + " ");
+            if (!a.isLeaf()) {
+                left.add(a.left);
+                left.add(a.right);
+                right.add(b.right);
+                right.add(b.left);
+            }
+        }
     }
 }

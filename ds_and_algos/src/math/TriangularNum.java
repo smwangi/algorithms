@@ -18,7 +18,7 @@ public class TriangularNum {
         if (num < 0)
             return false;
         // A triangular number must be sum of first n natural numbers
-        int sum = 0;
+        long sum = 0;
         for (int n = 1; sum <= num; n++) {
             sum = sum + n;
             if (sum == num)

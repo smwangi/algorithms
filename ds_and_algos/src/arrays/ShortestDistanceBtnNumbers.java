@@ -16,9 +16,8 @@ public class ShortestDistanceBtnNumbers {
 
         for (i = 0; i < arr.length; i++) {
             if (arr[i] == x || arr[i] == y) {
-                // Check if prev != -1.
-                // If prev is not equal to -1 and the current element is not equal to the element at index prev,
-                if (prev != -1 && arr[i] != arr[prev]) {
+                // Equal targets need two distinct occurrences, not two different values.
+                if (prev != -1 && (x == y || arr[i] != arr[prev])) {
                     minDistance = Math.min(minDistance, i - prev);
                 }
                 // Update prev to current index.

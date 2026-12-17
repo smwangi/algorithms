@@ -17,6 +17,7 @@ class LongestConsecutiveTest {
                 Arguments.of(new int[]{0, 3, 7, 2, 5, 8, 4, 6, 0, 1}, 9),
                 Arguments.of(new int[]{1, 2, 2, 3}, 3),   // duplicates count once
                 Arguments.of(new int[]{-1, 0, 1}, 3),
+                Arguments.of(new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE - 1}, 2),
                 Arguments.of(new int[]{5}, 1),
                 Arguments.of(new int[]{}, 0)
         );

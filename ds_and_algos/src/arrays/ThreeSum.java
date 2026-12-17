@@ -57,7 +57,7 @@ public class ThreeSum {
             int l = i + 1;
             int r =  nums.length -1;
             while (l < r) {
-                int currentSum = nums[i] + nums[l] + nums[r];
+                long currentSum = (long) nums[i] + nums[l] + nums[r];
                 if (currentSum == 0) {
                     res.add(Arrays.asList(nums[i], nums[l], nums[r--]));
                 } else if (currentSum > 0)
@@ -78,7 +78,7 @@ public class ThreeSum {
             int right = nums.length-1;
             while(left < right) {
 
-                int current = nums[i] + nums[left] + nums[right];
+                long current = (long) nums[i] + nums[left] + nums[right];
                 if (current == 0) {
                     List<Integer> triplet = new LinkedList<Integer>();
                     triplet.add(nums[i]);
@@ -124,14 +124,15 @@ public class ThreeSum {
         int arr_size = arr.length;
         for (int i = 0; i < arr_size - 2; i++) {
             // Find pair in subarray arr[i+1...n-1] with sum equal to sum - arr[i]
-            HashSet<Integer> s = new HashSet<>();
-            int curr_sum = sum - arr[i];
+            // A complement outside the int range cannot match any input element.
+            HashSet<Long> s = new HashSet<>();
+            long curr_sum = (long) sum - arr[i];
             for (int j = i + 1; j < arr_size; j++) {
                 if (s.contains(curr_sum - arr[j])) {
                     System.out.printf("Triplet is %d,%d, %d", arr[i], arr[j], curr_sum - arr[j]);
                     return true;
                 }
-                s.add(arr[j]);
+                s.add((long) arr[j]);
             }
         }
         return false;

@@ -13,18 +13,16 @@ public class DistanceBtnArrays {
 
         for (int i =0; i< arr1.length; i++){
 
-            for (int j = 0; j < arr2.length;j++){
-                if( Math.abs(arr1[i] - arr2[j]) <= d )
+            // Count this occurrence only if no value disqualifies it, even when arr2 is empty.
+            boolean far = true;
+            for (int value : arr2) {
+                if (Math.abs((long) arr1[i] - value) <= d) {
+                    far = false;
                     break;
-                else{
-                    System.out.format("%d - %d",j,arr2.length-1);
-                    System.out.println();
-                    if(j == arr2.length-1){
-                        distance++;
-                    }
-
                 }
-
+            }
+            if (far) {
+                distance++;
             }
         }
 

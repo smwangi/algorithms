@@ -5,8 +5,10 @@ import java.util.Queue;
 public class ReverseKElemInQueue {
 
     public Queue<Integer> reverseKElements(Queue<Integer> q, int k) {
-        if (q.isEmpty() || q.size() == 1)
+        // Check before removing anything: there is no prefix longer than the queue.
+        if (k <= 1 || k > q.size()) {
             return q;
+        }
 
         reverseFirstK(q, k);
         int s = q.size() - k;

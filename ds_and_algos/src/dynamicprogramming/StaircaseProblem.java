@@ -1,8 +1,5 @@
 package dynamicprogramming;
 
-import java.util.Arrays;
-import java.util.stream.IntStream;
-
 /**
  * StaircaseProblem
  */
@@ -14,22 +11,17 @@ public class StaircaseProblem {
        System.out.println(get_ways(n, arr));
     }
 
-    static int get_ways(int n, int[] arr){
-        int[] nums = new int[n+1];
-        
-        for(int i = 1; i< nums.length;i++){
-            int total = 0;
-            for(int j : arr){
-               
-                if(i - j >= 0){
-                    System.out.print("i-j ");System.out.println(nums[i-j]);
-                    total += i-j;
+    static int get_ways(int n, int[] arr) {
+        int[] ways = new int[n + 1];
+        ways[0] = 1; // One way to stand at the bottom: take no steps.
+        for (int height = 1; height <= n; height++) {
+            // Each route has exactly one last jump. Count the routes to its starting point.
+            for (int jump : arr) {
+                if (jump <= height) {
+                    ways[height] += ways[height - jump];
                 }
-                
             }
-            nums[i] = total;
         }
-        IntStream str = Arrays.stream(nums);
-        return str.sum();
+        return ways[n];
     }
 }

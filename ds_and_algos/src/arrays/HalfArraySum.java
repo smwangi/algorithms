@@ -43,48 +43,47 @@ public class HalfArraySum {
     }
     static boolean checkForElement(int[] arr, int n) {
         // Sum of all array elements
-        int sum = 0;
+        long sum = 0;
         for (int i = 0; i < n; i++) {
             sum += arr[i];
         }
         // If sum is odd
-        if (sum % 2 > 0)
+        if (sum % 2 != 0) {
             return false;
+        }
         sum /= 2; // If sum is even
         // Do binary search for the required element
         int start = 0;
         int end = n - 1;
         while (start <= end) {
             int mid = start + (end - start) / 2;
-            if (arr[mid] == sum)
+            if (arr[mid] == sum) {
                 return true;
-            else if (arr[mid] > sum)
-                end = mid + 1;
-            else
+            } else if (arr[mid] > sum) {
+                // Exclude mid on either branch so even a one-element range shrinks.
+                end = mid - 1;
+            } else {
                 start = mid + 1;
+            }
         }
         return false;
     }
     /**
      * Time Complexity: O(n)
-     * Auxiliary Space: O(1)
+     * Auxiliary Space: O(n)
      *
      * Another efficient solution that works for unsorted arrays also
      * The idea is to use hashing.
      */
     static boolean checkForElement2(int[] arr, int n) {
         // Sum of all array elements and sorting in a hash table
-        Set<Integer> s = new LinkedHashSet<>();
-        int sum = 0;
+        Set<Long> s = new LinkedHashSet<>();
+        long sum = 0;
         for (int i = 0; i < n; i++) {
             sum += arr[i];
-            s.add(arr[i]);
+            s.add((long) arr[i]);
         }
-        // If sum/2 is present in hash table
-        if (sum % 2 == 0 && s.contains(sum / 2) && (sum / 2) == s.stream().skip(s.size() - 1).findFirst().get()) {
-            return true;
-        } else {
-            return false;
-        }
+        // The matching element can be anywhere, e.g. 1 in [-2, 1, 3].
+        return sum % 2 == 0 && s.contains(sum / 2);
     }
 }

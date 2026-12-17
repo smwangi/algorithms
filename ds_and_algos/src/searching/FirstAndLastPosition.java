@@ -85,9 +85,10 @@ public class FirstAndLastPosition {
     static int first(int[] arr, int low, int high, int x, int n) {
         if (high >= low) {
             int mid = low + (high - low) / 2;
-            if (mid == 0 || x > arr[mid - 1] && arr[mid] == x)
+            // At index zero there is no previous value, but we still need a match.
+            if (arr[mid] == x && (mid == 0 || x > arr[mid - 1])) {
                 return mid;
-            else if (x > arr[mid])
+            } else if (x > arr[mid])
                 return first(arr, (mid + 1), high, x, n);
             else
                 return first(arr, low, (mid - 1), x, n);
@@ -122,7 +123,7 @@ public class FirstAndLastPosition {
         while (low <= high)
         {
             // Normal Binary Search Logic
-            int mid = (low + high) / 2;
+            int mid = low + (high - low) / 2;
             if (arr[mid] > x)
                 high = mid - 1;
             else if (arr[mid] < x)
@@ -150,7 +151,7 @@ public class FirstAndLastPosition {
         while (low <= high)
         {
             // Normal Binary Search Logic
-            int mid = (low + high) / 2;
+            int mid = low + (high - low) / 2;
             if (arr[mid] > x)
                 high = mid - 1;
             else if (arr[mid] < x)

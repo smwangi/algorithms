@@ -31,24 +31,20 @@ public class LargestNumber {
     
         Collections.sort(numbers, (a, b) -> (b + a).compareTo(a + b));
         
-        numbers.stream().forEach(System.out::print);
-        System.out.println();
-        return numbers.toString();
+        // Join the digits themselves, not the list representation "[9, 5, ...]".
+        return !numbers.isEmpty() && numbers.get(0).equals("0") ? "0" : String.join("", numbers);
     }
     
      String largestNumber2(int[] nums) {
         String[] strNums = new String[nums.length];
-        String largest = "";
         
         for (int i = 0; i < nums.length; i++) {
             strNums[i] = String.valueOf(nums[i]);
         }
         
         Arrays.sort(strNums, new NumComparator());
-        for (String s : strNums)
-            largest +=s;
-        
-        return largest;
+        // If the largest leading digit is zero, every number is zero.
+        return strNums.length > 0 && strNums[0].equals("0") ? "0" : String.join("", strNums);
     }
     
     class NumComparator implements Comparator<String> {

@@ -20,22 +20,19 @@ public class MissingNumbers {
 
         int[] a = new int[arr2.length];
 
-        int startIdx = 0;
-        for(int i = 0; i < arr.length; i++) {
-
-         INNER:   for(int j = startIdx; j < arr2.length; j++) {
-            System.out.println(arr[i]+" <> "+arr2[j]+" <> "+startIdx+" <> "+j);
-             startIdx++;
-                if(arr2[j] == arr[i]){
-                    a[j] =     arr2[j] - arr[i];
-
-                    break INNER;
-                }else{
-                    a[j] = arr2[j];
-                }
-
-         }
+        int i = 0;
+        int count = 0;
+        // Match occurrences one by one; any unmatched tail in arr2 is also missing.
+        for (int value : arr2) {
+            while (i < arr.length && arr[i] < value) {
+                i++;
+            }
+            if (i < arr.length && arr[i] == value) {
+                i++;
+            } else if (count == 0 || a[count - 1] != value) {
+                a[count++] = value;
+            }
         }
-        return Arrays.stream(a).filter(x -> x > 0).distinct().toArray();
+        return Arrays.copyOf(a, count);
     }
 }

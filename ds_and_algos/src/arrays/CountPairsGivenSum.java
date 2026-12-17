@@ -39,11 +39,12 @@ public class CountPairsGivenSum {
         getPairsCount(arr, sum);
     }
     static void getPairsCount(int[] arr, int sum) {
-        int count = 0;
+        long count = 0;
         for (int i = 0; i < arr.length; i++) {
             for (int j = i + 1; j < arr.length; j++) {
-                if (arr[i] + arr[j] == sum)
+                if ((long) arr[i] + arr[j] == sum) {
                     count++;
+                }
             }
         }
         System.out.printf("Count of pairs is %d ", count);
@@ -61,28 +62,27 @@ public class CountPairsGivenSum {
      * Hence divide count by 2 and return.
      */
     static int getPairsCount2(int[]arr, int sum) {
-        Map<Integer, Integer> map = new HashMap<>();
+        Map<Long, Integer> map = new HashMap<>();
         int n = arr.length;
         //Store counts of all elements in the map
         for (int i = 0; i < n; i++) {
-            // initializing value to 0, if key not found
-            if (!map.containsKey(arr[i]))
-                map.put(arr[i], 0);
-            map.put(arr[i], map.get(arr[i]) + 1);
+            map.merge((long) arr[i], 1, Integer::sum);
         }
-        int twice_count = 0;
+        // The doubled count can overflow int even when the answer fits.
+        long twice_count = 0;
         // iterate through each element and increment the count, notice that every pair is counted twice
         for (int i = 0; i < n; i++) {
-            if (map.get(sum - arr[i]) != null)
-                twice_count += map.get(sum - arr[i]);
+            long complement = (long) sum - arr[i];
+            twice_count += map.getOrDefault(complement, 0);
             // if (arr[i], arr[i]) pair satisfies the
             // condition, then we need to ensure that the
             // count is decreased by one such that the
             // (arr[i], arr[i]) pair is not considered
-            if (sum - arr[i] == arr[i])
+            if (complement == arr[i]) {
                 twice_count--;
+            }
         }
         // return the half of twice_count
-        return twice_count / 2;
+        return (int) (twice_count / 2);
     }
 }

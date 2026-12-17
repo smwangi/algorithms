@@ -1,5 +1,6 @@
 package trees;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -9,6 +10,16 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class BinaryTreeDiameterTest {
+    @Test
+    void heightCountsNodesWhileDiameterCountsEdges() {
+        BinaryTreeDiameter tree = new BinaryTreeDiameter();
+        TreeNode root = new TreeNode(1, new TreeNode(2), null);
+        assertEquals(2, tree.inorder(root));
+        assertEquals(2, tree.height(root, 0, 0));
+        assertEquals(1, tree.diameterOfBinaryTree(root));
+        assertEquals(0, tree.inorder(null));
+    }
+
 
     static Stream<Arguments> scenarios() {
         //       1

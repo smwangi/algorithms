@@ -1,7 +1,10 @@
 package graphs;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class NumOfOffices {
+    private static final int[][] DIRECTIONS = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
     private static int column, row;
     public static void main(String[] args) {
         int[][] twoDArr = {
@@ -9,22 +12,6 @@ public class NumOfOffices {
                 {0, 0, 0, 0, 0},
                 {0, 0, 1, 0, 0},
                 {0, 0, 0, 1, 1}};
-        int colIndex = 0;
-        for (int x=1;x<twoDArr[0].length;x++){
-            if (twoDArr[0][x] == 1 && twoDArr[0][x-1] != 1){
-                colIndex++;
-            }
-        }
-        for (int i=1;i< twoDArr.length;i++){
-
-                for (int j = 0;j<twoDArr[0].length;j++){
-                    if(twoDArr[i][j] == 1 && twoDArr[i][j-1] !=1 && twoDArr[i-1][j] != 1){
-                        colIndex++;
-                    }
-                }
-
-        }
-        System.out.println(colIndex);
         System.out.println(numIslands(twoDArr));
     }
 
@@ -33,30 +20,36 @@ public class NumOfOffices {
     }
 
     public static void dfs(int[][] grid, int x, int y) {
-        grid[x][y] = '0';
-        for(int i = 0; i < 4; ++i) {
-           for(int j=0;j<5;j++) {
-                int[]cx = grid[i];
-                int[]cy=grid[j];
-
-               int tx = x + cx[i], ty = y + cy[i];
-               if (check(tx, ty) && grid[tx][ty] == '1') {
-                   dfs(grid, tx, ty);
-               }
-           }
+        if (x < 0 || x >= grid.length || y < 0 || y >= grid[x].length || grid[x][y] != 1) {
+            return;
+        }
+        Deque<int[]> stack = new ArrayDeque<>();
+        grid[x][y] = 0;
+        stack.push(new int[]{x, y});
+        while (!stack.isEmpty()) {
+            int[] cell = stack.pop();
+            for (int[] direction : DIRECTIONS) {
+                int r = cell[0] + direction[0];
+                int c = cell[1] + direction[1];
+                if (r >= 0 && r < grid.length && c >= 0 && c < grid[r].length && grid[r][c] == 1) {
+                    // Mark on discovery so two neighbors cannot push the same desk.
+                    grid[r][c] = 0;
+                    stack.push(new int[]{r, c});
+                }
+            }
         }
     }
 
     public static int numIslands(int[][] grid) {
 
         column = grid.length;
-        if(column < 1) return 0;
-        row = grid[0].length;
+        row = column == 0 ? 0 : grid[0].length;
 
         int ans = 0;
-        for(int i = 0; i < column; ++i) {
-            for(int j = 0; j < row; ++j) {
-                if(grid[i][j] == '1') {
+        for (int i = 0; i < grid.length; ++i) {
+            for (int j = 0; j < grid[i].length; ++j) {
+                // This is an int grid: 1 is occupied, whereas the character '1' is 49.
+                if (grid[i][j] == 1) {
                     ans++;
                     dfs(grid, i, j);
                 }

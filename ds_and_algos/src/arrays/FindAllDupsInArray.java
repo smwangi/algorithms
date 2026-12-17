@@ -27,8 +27,10 @@ public class FindAllDupsInArray {
         dupsInArray.findDuplicates(nums);
         PriorityQueue<Integer> queue = new PriorityQueue<>( Collections.reverseOrder());
         queue.addAll(Arrays.asList(4,3,2,7,8,2,3,1));
-        for (int i=0;i<queue.size();++i)
+        // Polling shrinks the queue, so stop only when it is empty.
+        while (!queue.isEmpty()) {
             System.out.print(queue.poll()+" ");
+        }
     }
 
     public List<Integer> findDuplicates(int[] nums){

@@ -40,6 +40,18 @@ public class ArrayQueue {
         }
     }
 
+    static void dequeue() {
+        if (front == rear) {
+            System.out.printf("\nQueue is Empty\n");
+            return;
+        }
+        // Shifting the remaining items keeps front at zero and frees one rear slot.
+        for (int i = front; i < rear - 1; i++) {
+            queue[i] = queue[i + 1];
+        }
+        rear--;
+    }
+
     // print queue elements
     static void display() {
         int i;
@@ -76,8 +88,8 @@ public class ArrayQueue {
             ArrayQueue.enqueue(60);
             ArrayQueue.display();
     
-            ArrayQueue.display();
-            ArrayQueue.display();
+            ArrayQueue.dequeue();
+            ArrayQueue.dequeue();
             System.out.printf("\n\nafter two node deletion\n\n");
     
             // print Queue elements

@@ -3,8 +3,6 @@ package strings;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import static java.lang.Character.isAlphabetic;
-
 public class SimplePigLatin {
 
     public static void main(String[] args) {
@@ -14,15 +12,17 @@ public class SimplePigLatin {
     }
 
     static String pigIt(String s){
-        String[] words = s.split("\\s+");
+        // Keep separators as tokens: only words move, punctuation and spaces stay put.
+        String[] words = s.splitWithDelimiters("[^a-zA-Z]+", -1);
         StringBuilder sb = new StringBuilder();
-        for(int i =0; i < words.length; i++){
-            char[] arr = words[i].toCharArray();
-            swap(arr,arr.length-1);
-            boolean isChar = String.valueOf(arr).matches("^[a-zA-Z]*$");
-            sb.append(arr);
-            if(isChar)
-                sb.append("ay ");
+        for (String word : words) {
+            if (word.matches("[a-zA-Z]+")) {
+                char[] arr = word.toCharArray();
+                swap(arr, arr.length - 1);
+                sb.append(arr).append("ay");
+            } else {
+                sb.append(word);
+            }
         }
         return sb.toString();
     }
@@ -36,27 +36,25 @@ public class SimplePigLatin {
     }
 
     public static String pigIt1(String str) {
-        return str.replaceAll("(\\w)(\\w*)", "$2$1ay");
+        return str.replaceAll("([a-zA-Z])([a-zA-Z]*)", "$2$1ay");
     }
 
     public static String pigIt2(String str) {
-        return Arrays.stream(str.trim().split(" "))
+        return Arrays.stream(str.splitWithDelimiters("[^a-zA-Z]+", -1))
                 .map(v -> v.matches("[a-zA-Z]+") ? v.substring(1).concat(v.substring(0, 1)).concat("ay") : v)
-                .collect(Collectors.joining(" "));
+                .collect(Collectors.joining());
     }
 
     public static String pigIt3(String str) {
         StringBuilder result = new StringBuilder();
 
-        for (String s : str.split(" ")) {
-            char firstLetter = s.charAt(0);
-
-            result.append(s, 1, s.length())
-                    .append(firstLetter)
-                    .append(isAlphabetic(firstLetter) ? "ay" : "")
-                    .append(" ");
+        for (String s : str.splitWithDelimiters("[^a-zA-Z]+", -1)) {
+            if (s.matches("[a-zA-Z]+")) {
+                result.append(s, 1, s.length()).append(s.charAt(0)).append("ay");
+            } else {
+                result.append(s);
+            }
         }
-
-        return result.substring(0, result.length()-1);
+        return result.toString();
     }
 }

@@ -176,14 +176,15 @@ public class Tree {
         if(root == null) return false;
     
         LinkedList<Node<Integer>> nodes = new LinkedList<>();
-        LinkedList<Integer> vals = new LinkedList<>();
+        // MAX_VALUE + 1 is not a path to MIN_VALUE, even though int arithmetic wraps.
+        LinkedList<Long> vals = new LinkedList<>();
         nodes.add(root);
-        vals.add(root.data);
+        vals.add(root.data.longValue());
         
         while (!nodes.isEmpty()) {
             
             Node<Integer> curr = nodes.poll();
-            int sumVal = vals.poll();
+            long sumVal = vals.poll();
             
             if (curr.left == null && curr.right == null && sumVal == sum) {
                 return true;
@@ -201,6 +202,10 @@ public class Tree {
     }
     
     static boolean hasPathSumRecursion(Node<Integer> root, int sum) {
+        return hasPathSumRecursion(root, (long) sum);
+    }
+
+    private static boolean hasPathSumRecursion(Node<Integer> root, long sum) {
         if (root == null) return false;
         if(root.data == sum && root.left == null && root.right == null)
             return true;
@@ -372,20 +377,21 @@ public class Tree {
         }
         Stack<TreeNode> stack = new Stack<>();
         stack.push(node);
-        
+        TreeNode previous = null;
         while (!stack.isEmpty()) {
             TreeNode temp = stack.peek();
-            if (temp.left == null && temp.right == null) {
-                TreeNode pop = stack.pop();
-                res.add(pop.val);
+            // When the parent resurfaces after a child, both subtrees are done.
+            // Remember that child instead of erasing links in the caller's tree.
+            boolean returning = previous != null && (temp.left == previous || temp.right == previous);
+            if (temp.isLeaf() || returning) {
+                previous = stack.pop();
+                res.add(previous.val);
             } else {
                 if(temp.right != null) {
                     stack.push(temp.right);
-                    temp.right = null;
                 }
                 if(temp.left != null) {
                     stack.push(temp.left);
-                    temp.left = null;
                 }
             }
         }

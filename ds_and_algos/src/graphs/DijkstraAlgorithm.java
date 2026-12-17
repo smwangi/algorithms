@@ -100,8 +100,10 @@ public class DijkstraAlgorithm {
             AdjListNode currentNode = pq.poll();
 
             for (AdjListNode neighbor : graph.get(currentNode.getVertex())) {
-                if (distance[currentNode.getVertex()] + neighbor.getWeight() < distance[neighbor.getVertex()]) {
-                    distance[neighbor.getVertex()] = distance[currentNode.getVertex()] + neighbor.getWeight();
+                // Add before narrowing: a very long detour must not wrap to a negative shortcut.
+                long candidate = (long) distance[currentNode.getVertex()] + neighbor.getWeight();
+                if (candidate < distance[neighbor.getVertex()]) {
+                    distance[neighbor.getVertex()] = (int) candidate;
                     pq.add(new AdjListNode(neighbor.getVertex(), distance[neighbor.getVertex()]));
                 }
             }
@@ -142,6 +144,9 @@ public class DijkstraAlgorithm {
 
             for (NodeDist nodeDist : graph.get(currentNode)) {
                 int neighbor = nodeDist.node;
+                if (nodeDist.dist > Long.MAX_VALUE - dist.get(currentNode)) {
+                    continue;
+                }
                 long newDist = dist.get(currentNode) + nodeDist.dist;
                 if (newDist < dist.get(neighbor)) {
                     dist.set(neighbor, newDist);

@@ -78,8 +78,7 @@ public class StackLinkedList {
             System.out.print("\nStack underflow");
             return null;
         }
-        // update the top pointer to point to the next node
-        top = (top).link;
+        // Peeking twice must show the same node. Only pop moves the head.
         return top;
     }
     // Utility function to pop top element from the Stack
@@ -89,6 +88,7 @@ public class StackLinkedList {
             System.out.print("\nStack Underflow");
             return;
         }
+        top = top.link;
     }
     public void display() {
         // check for stack underflow

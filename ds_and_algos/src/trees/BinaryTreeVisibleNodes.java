@@ -24,11 +24,17 @@ public class BinaryTreeVisibleNodes {
 
         root.right.left =   new TreeNode(1);
 
-        dfs(root,0);
+        // There is no ancestor above the root, even when all values are negative.
+        dfs(root, Integer.MIN_VALUE);
         System.out.println(Arrays.toString(visible.toArray()));
     }
 
     static void dfs(TreeNode node, int max){
+        visible.clear();
+        visit(node, max);
+    }
+
+    private static void visit(TreeNode node, int max) {
         if(node == null)
             return;
         System.out.println("max1 "+max+" node val "+node.val);
@@ -37,9 +43,9 @@ public class BinaryTreeVisibleNodes {
             max = Math.max(node.val,max);
         }
         System.out.println("max2 "+max+" left node val "+node.val);
-        dfs(node.left, max);
+        visit(node.left, max);
         System.out.println("max2 "+max+" right node val "+node.val);
-        dfs(node.right, max);
+        visit(node.right, max);
     }
 
     static class TreeNode{

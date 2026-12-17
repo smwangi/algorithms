@@ -52,6 +52,11 @@ public class ProductSum {
         for (Object elem : array) {
             if (elem instanceof List) {
                 sum += productSumHelper((List<?>) elem, multiplier + 1);
+            } else if (elem instanceof int[]) {
+                // A primitive array, as in main, is one level deeper than its parent.
+                for (int value : (int[]) elem) {
+                    sum += (multiplier + 1) * value;
+                }
             } else {
                 sum += (int) elem;
             }

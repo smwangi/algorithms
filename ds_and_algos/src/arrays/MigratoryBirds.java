@@ -81,7 +81,16 @@ public class MigratoryBirds {
                 freq.put(x,1);
             }
         });
-        Integer max = freq.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
-        return max;
+        // HashMap iteration order is not a tie-breaker. Prefer smaller IDs at equal counts.
+        int bestId = Integer.MAX_VALUE;
+        int most = 0;
+        for (Map.Entry<Integer, Integer> bird : freq.entrySet()) {
+            int count = bird.getValue();
+            if (count > most || (count == most && bird.getKey() < bestId)) {
+                bestId = bird.getKey();
+                most = count;
+            }
+        }
+        return bestId;
     }
 }

@@ -132,7 +132,7 @@ How to use this:
 - [ ] ⭐ SortArray — merge sort / quick sort — M
 - [ ] ⭐ SortArr012 — Dutch national flag (three pointers) — M
 - [ ] BubbleSort / InsertionSort / SelectionSort — basic sorts — E
-- [ ] SortAlmostSortedArray — min heap of size k+1 — M
+- [ ] SortAlmostSortedArray — find the misplaced pair and swap once — M 🧪
 - [ ] SortArrByIncreasingFrequency — counts + custom comparator — E
 
 ## 5. Linked lists
@@ -158,6 +158,7 @@ How to use this:
 - [ ] MinBracketReversal — stack, cancel matched pairs — M
 - [ ] Parentheticals / JavaStackBalancedBrackets — stack — E
 - [ ] ArrayQueue / LinkedListQueue / QueueLinkedList / StackLinkedList — build it yourself — E
+- [ ] CircularQueue / LinkedQueue — wraparound and refilling after removal — E 🧪
 
 ## 7. Heaps
 
@@ -167,7 +168,7 @@ How to use this:
 - [ ] Heap — implement sift-up / sift-down — M
 - [ ] KLargestElem / TopKElementsInArray — heap of size k — E
 - [ ] TopKFrequentWords — heap with tie-break comparator — M
-- [ ] SlowSum — greedy with min heap — M
+- [ ] SlowSum — combine largest values first to maximize the penalty — M 🧪
 - [ ] JPriorityQueue / PriorityQ — Java PriorityQueue + comparators — E
 
 ## 8. Trees
@@ -176,7 +177,7 @@ How to use this:
 - [ ] ⭐ MaxDepthBinaryTree — recursion (DFS) — E
 - [ ] ⭐ ValidateBST — pass min/max bounds down — M
 - [ ] ⭐ BinaryTreeDiameter — height recursion, track best — E 🧪
-- [ ] ⭐ RightViewBinaryTree — BFS by level, last node — M
+- [ ] ⭐ RightViewBinaryTree — right-first DFS, first node at each depth — M 🧪
 - [ ] InvertBinaryTree — swap children recursively — E
 - [ ] BalancedBinaryTree / GfGBalancedBinaryTree — height with early -1 — E
 - [ ] LeftViewBinaryTree — BFS by level, first node — E
@@ -203,7 +204,8 @@ How to use this:
 - [ ] AdjacencyListExample / Graph — building a graph — E
 - [ ] GraphValidPath — BFS/DFS or union-find — E 🧪
 - [ ] NumOfOffices — grid flood fill — M
-- [ ] NetworkDelayTime — Dijkstra — M
+- [ ] NetworkDelayTime — Dijkstra — M 🧪
+- [ ] BFSTemplate / RottingOranges — distance by level / multiple starting nodes — M 🧪
 - [ ] CheapestFlight / CheapestFlightsWithKStops — Bellman-Ford or BFS with stops — M
 - [ ] BusRoutes — BFS over routes — H
 - [ ] ShortestPathVisitingAllNodes — BFS over (node, bitmask) states — H
@@ -245,11 +247,11 @@ How to use this:
 
 ## 13. Matrix
 
-- [ ] ⭐ RotateImage — transpose + reverse rows — M
-- [ ] ⭐ SearchSortedMatrix — start top-right corner — M
-- [ ] SearchMatrix — treat as 1D sorted array, binary search — M
-- [ ] RotateArrayMatrix — layer-by-layer rotation — M
-- [ ] PeakElemIn2DArr — binary search on columns — H
+- [ ] ⭐ RotateImage — map source rows to destination columns in a copy — M 🧪
+- [ ] ⭐ SearchSortedMatrix — binary search in row-major order — M 🧪
+- [ ] SearchMatrix — start at the top-right corner of a row- and column-sorted matrix — M
+- [ ] RotateArrayMatrix — layer-by-layer rotation in place — M 🧪
+- [ ] PeakElemIn2DArr — binary search on columns — H 🧪
 - [ ] ToeplitzMatrix — compare with top-left neighbour — E
 - [ ] HourGlass / Sum2DArray / Matrix — 2D indexing — E
 
@@ -274,11 +276,11 @@ How to use this:
 
 ## 16. Mixed review (do last, timed like an interview)
 
-- [ ] AmazonTopKFreqWords
-- [ ] MSCodilityFeb172021
-- [ ] MSInterviewPrep
-- [ ] SafCom
-- [ ] Toptal
+- [ ] AmazonTopKFreqWords — count each keyword once per review 🧪
+- [ ] MSCodilityFeb172021 — fair split indices 🧪
+- [ ] MSInterviewPrep — array and search exercises 🧪
+- [ ] SafCom — stack machine 🧪
+- [ ] Toptal — three equal-count pieces and shortest encoding after deletion 🧪
 - [ ] DemoSolution
 
 ---

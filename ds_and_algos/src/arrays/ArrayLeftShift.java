@@ -9,8 +9,7 @@ import java.util.Scanner;
     
     Next scan the shift variable which denotes the number of times the array is supposed to be rotated.
     
-    Create another array called ” temp ” and check if shift is greater than the size of the array.
-    If so using a while loop decrement the value of shift.
+    Create another array called ” temp ” and discard full rotations using modulo.
     
     Then store the elements of the initial array ” arr ” in the ” temp ” array by using the logic below.
     
@@ -38,15 +37,17 @@ public class ArrayLeftShift {
 
         scanner.close();
 
-        while(shift >= size ){
-            shift = shift-size;
+        // There is nothing to move in an empty array, and modulo zero is undefined.
+        if (size == 0) {
+            return;
         }
+        shift = Math.floorMod(shift, size);
 
         int j = 0;
 
         for(int i = 0;i < size;i++){
 
-            if(shift + i >= size){
+            if (i >= size - shift) {
                 temp[i] = arr[j];
                 j= j+1;
             }else{

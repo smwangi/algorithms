@@ -96,6 +96,10 @@ public class SubsetSum {
     // Returns true if there is a subset of
     // set[] with sun equal to given sum
     static boolean isSubsetSumDp(int set[], int n, int sum) {
+        // Adding non-negative elements can never reach a negative target.
+        if (sum < 0) {
+            return false;
+        }
         // The value of subset[i][j] will be
         // true if there is a subset of
         // set[0..j-1] with sum equal to i
@@ -131,6 +135,9 @@ public class SubsetSum {
         return subset[sum][n];
     }
     public int solve(ArrayList<Integer> A, int B) {
+        if (B < 0) {
+            return 0;
+        }
         int[] a=new int[A.size()];
         for(int i=0;i<A.size();i++){
             a[i]=A.get(i);

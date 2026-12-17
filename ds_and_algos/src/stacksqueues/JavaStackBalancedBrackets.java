@@ -1,7 +1,5 @@
 package stacksqueues;
 
-import java.util.Deque;
-import java.util.LinkedList;
 import java.util.Scanner;
 
 /**
@@ -48,31 +46,9 @@ public class JavaStackBalancedBrackets {
         Scanner sc = new Scanner(System.in);
 
         while (sc.hasNext()) {
-            Deque<Character> stack = new LinkedList<>();
-            char upperElem = 0;
-            String input=sc.next();
-            //Complete the code
-            //Arrays.toString(arr)
-            for(int i = 0; i < input.length(); i++){
-                if(!stack.isEmpty()){
-                    upperElem = stack.peek();
-                }
-                stack.push(input.charAt(i));
-                if(!stack.isEmpty() && stack.size() > 0){
-                    System.out.println(upperElem+" "+stack.peek());
-                    if(
-                            (upperElem == '{' && stack.peek() == '}') ||
-                                    (upperElem == '['  && stack.peek() == ']') ||
-                                    (upperElem == '(' && stack.peek() == ')')
-                    ){
-
-                        stack.pop();
-                        stack.pop();
-                    }
-                }
-            }
-            System.out.println("size: "+stack.size());
-            System.out.println(stack.isEmpty()?"true":"false");
+            // A closing bracket needs a live opener, not a remembered one from a
+            // completed pair. For example, the last ')' in "())" has no match.
+            System.out.println(BalancedBrackets.areBracketsBalanced(sc.next()));
         }
         sc.close();
     }

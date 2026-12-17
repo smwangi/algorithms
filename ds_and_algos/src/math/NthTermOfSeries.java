@@ -23,7 +23,7 @@ public class NthTermOfSeries {
         // Loop to add numbers
         int ans = 0;
         for (int i = 1; i <= n; i++) {
-            ans += i;
+            ans = Math.addExact(ans, i);
         }
         return ans;
     }
@@ -56,6 +56,7 @@ public class NthTermOfSeries {
      * i.e A(n) is sum of First n natural numbers.
      */
     static int term2(int n) {
-        return n * (n + 1) / 2;
+        // The product can exceed int even when the final answer fits.
+        return Math.toIntExact(n * (n + 1L) / 2);
     }
 }

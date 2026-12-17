@@ -64,20 +64,28 @@ public class SlowSum {
      * We then initialize our first penalty and also add it to the running total for penalties.
      *
      * Now we are ready to loop through the rest of the array entries. We compute the penalty and then add it to the penalties.
-     * @param arr
-     * @return
+     * @throws ArithmeticException if the penalty cannot fit in the int return type
      */
     static int getTotalTime(int[] arr) {
+        return Math.toIntExact(getTotalTimeLong(arr));
+    }
+
+    /** Large inputs can exceed the int range even when every number fits in an int. */
+    static long getTotalTimeLong(int[] arr) {
+        if (arr.length < 2) {
+            return 0; // A single number requires no additions.
+        }
         //Sort the array in descending order
         int[] sorted = Arrays.stream(arr)
                 .boxed()
                 .sorted(Comparator.reverseOrder())
                 .mapToInt(Integer::intValue)
                 .toArray();
-        int penalty = sorted[0] + sorted[1];
-        int penalties = penalty;
-        for (int i = 2; i < arr.length; i++) {
-            penalty += arr[i];
+        long penalty = (long) sorted[0] + sorted[1];
+        long penalties = penalty;
+        for (int i = 2; i < sorted.length; i++) {
+            // Use the same order throughout so each value contributes exactly once to the running sum.
+            penalty += sorted[i];
             penalties += penalty;
         }
         return penalties;

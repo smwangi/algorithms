@@ -80,6 +80,7 @@ public class NextPermutation {
     }
 
     static void reverse1(int[] arr){
+        reverse(arr, 0, arr.length - 1);
     }
     
     /**
@@ -114,7 +115,8 @@ public class NextPermutation {
     
     static void nextPermutation2(int[] nums) {
         int i  = nums.length - 2;
-        while ( i >= 0 && nums[i + 1] < nums[i]) {
+        // Equal neighbours also belong to the non-increasing suffix, e.g. [1, 2, 2].
+        while (i >= 0 && nums[i + 1] <= nums[i]) {
             i--;
         }
         if (i >= 0) {

@@ -112,13 +112,11 @@ public class DFSImplementation {
     }
     class GraphDfs {
         private LinkedList<Integer> adjList[];
-        private boolean visited[];
         
         // Graph Creation
         @SuppressWarnings({"unchecked", "rawtypes"})
         GraphDfs(int vertices) {
             adjList = new LinkedList[vertices];
-            visited = new boolean[vertices];
             for (int i = 0; i < vertices; i++) {
                 adjList[i] = new LinkedList<>();
             }
@@ -130,14 +128,20 @@ public class DFSImplementation {
         
         // DFS Algorithm
         void DFS(int vertex) {
+            // Share marks across one traversal, not across separate calls to DFS.
+            visit(vertex, new boolean[adjList.length]);
+        }
+
+        private void visit(int vertex, boolean[] visited) {
             visited[vertex] = true;
             System.out.print(vertex+" ");
             
             Iterator<Integer> iterator = adjList[vertex].listIterator();
             while (iterator.hasNext()) {
                 int adj = iterator.next();
-                if (!visited[adj])
-                    DFS(adj);
+                if (!visited[adj]) {
+                    visit(adj, visited);
+                }
             }
             System.out.println();
         }

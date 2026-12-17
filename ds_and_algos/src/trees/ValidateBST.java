@@ -48,6 +48,9 @@ public class ValidateBST {
         validateBST.isValidBST(root);
     }
     public boolean isValidBST(TreeNode root) {
+        // The first node in each traversal has no predecessor.
+        prev = null;
+        ans = true;
         inOrder(root);
         System.out.println(ans);
         return ans;
@@ -80,7 +83,8 @@ public class ValidateBST {
      * So we just check the boundaries for each node.
      */
     public boolean isValidBST2(TreeNode root) {
-        return isValidBST2(root, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY);
+        // The root is unrestricted, including both extreme int values.
+        return isValidBST2(root, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
     }
     public boolean isValidBST2(TreeNode p, double min, double max) {
         if (p == null) {

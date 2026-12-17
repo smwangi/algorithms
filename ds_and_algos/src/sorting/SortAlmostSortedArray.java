@@ -19,8 +19,7 @@ import java.util.Arrays;
  * // 3 and 5 are swapped
  * Output:  arr[] = {1, 3, 5}
  *
- * The idea is to traverse from rightmost side and find the first out of order element (element which is smaller than previous element).
- * Once first element is found, find the other our of order element by traversing the array toward left side
+ * Find the first and last drops in value. Equal neighbors can hide the actual swap positions.
  */
 public class SortAlmostSortedArray {
     public static void main(String[] args) {
@@ -30,21 +29,28 @@ public class SortAlmostSortedArray {
         System.out.println(Arrays.toString(arr));
     }
     static void sortByOneSwap(int[] arr, int n) {
-        // Traverse the given array from right most side
-        for (int i = n - 1; i >= 0; i--) {
-            // Check if arr[i] is not in order
+        int left = -1;
+        int right = -1;
+        for (int i = 1; i < n; i++) {
             if (arr[i] < arr[i - 1]) {
-                // Find the other element to be swapped with arr[i]
-                int j = i - 1;
-                while (j >= 0 && arr[i] < arr[j]) {
-                    j--;
+                if (left == -1) {
+                    left = i - 1;
                 }
-                // Swap the pair
-                int temp = arr[i];
-                arr[i] = arr[j + 1];
-                arr[j + 1] = temp;
-                break;
+                right = i;
             }
         }
+        if (left == -1) {
+            return;
+        }
+        // For [2, 2, 1] we must swap the outer pair, not just the last two values.
+        while (left > 0 && arr[left - 1] == arr[left]) {
+            left--;
+        }
+        while (right + 1 < n && arr[right + 1] == arr[right]) {
+            right++;
+        }
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
     }
 }

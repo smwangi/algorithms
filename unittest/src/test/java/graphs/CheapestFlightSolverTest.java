@@ -24,6 +24,8 @@ class CheapestFlightSolverTest {
                 Arguments.of(3, new int[][]{{0, 1, 100}}, 0, 2, 1, -1),                           // unreachable
                 Arguments.of(3, new int[][]{{1, 0, 100}}, 0, 1, 1, -1),                           // flights are one-way
                 Arguments.of(3, new int[][]{{0, 1, 100}}, 1, 1, 0, 0),                            // already there
+                Arguments.of(3, new int[][]{{0, 1, 1}, {1, 2, Integer.MAX_VALUE}, {0, 2, 10}}, 0, 2, 1, 10),
+                Arguments.of(2, new int[][]{{0, 1, 20}}, 0, 1, Integer.MAX_VALUE, 20),
                 Arguments.of(2, new int[][]{}, 0, 5, 1, -1)                                       // invalid city
         );
     }

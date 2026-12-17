@@ -1,8 +1,13 @@
 package trees;
 
+import java.util.List;
+
 /**
- * Given the root of a binary tree, print Right view of it. (When tree is visited from the Right side)
+ * The right view contains the first node seen at each depth when visiting right children first.
+ * A deeper left branch can still be visible below a shorter right branch.
  */
 public class RightViewBinaryTree {
-
+    static List<Integer> rightSideView(Node<Integer> root) {
+        return BinaryTree.rightSideView(root);
+    }
 }

@@ -83,10 +83,11 @@ public class RearrangeChars {
             // string is not same then string is not valid
             
         }
-        if (n != str.length())
-            System.out.println(" Not a valid string");
-        else
+        if (n != str.length()) {
+            System.out.println("Not Possible");
+        } else {
             System.out.println(str);
+        }
     }
     
     static class Key {

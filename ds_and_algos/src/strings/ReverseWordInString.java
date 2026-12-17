@@ -20,7 +20,7 @@ public class ReverseWordInString {
         int startOfWord = 0;
         while (startOfWord < chars.length) {
             int endOfWord = startOfWord;
-            while (endOfWord < chars.length && chars[endOfWord] != ' ') {
+            while (endOfWord < chars.length && !Character.isWhitespace(chars[endOfWord])) {
                 endOfWord += 1;
             }
             reverse(chars, startOfWord, endOfWord - 1);
@@ -54,11 +54,18 @@ public class ReverseWordInString {
     }
     
     static void reverseWord(char[] chars, int n) {
-        int i = 0, j = 0;
+        int i = 0;
         while (i < n) {
-            while (i < j || i < n && chars[i] == ' ') i++;//skip spaces
-            while (j < i || i < n && chars[j] != ' ') j++;// skip non spaces
+            while (i < n && chars[i] == ' ') {
+                i++;
+            }
+            // j is the exclusive end of the word, possibly n for the last word.
+            int j = i;
+            while (j < n && chars[j] != ' ') {
+                j++;
+            }
             reverse(chars, i, j - 1);
+            i = j;
         }
     }
     

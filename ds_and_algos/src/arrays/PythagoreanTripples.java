@@ -60,9 +60,12 @@ public class PythagoreanTripples {
             int r = i - 1; // index of the last element in arr[0..i-1]
             while (l < r){
                 if(array[l]+array[r] == array[i]){
-                    System.out.format("Pythagorean Triplets %d, %d, %d ",array[l],array[r],array[i]);
+                    // Compare squares, but report the original side lengths (3, 4, 5).
+                    System.out.format("Pythagorean Triplets %d, %d, %d ",
+                            (int) Math.sqrt(array[l]), (int) Math.sqrt(array[r]), (int) Math.sqrt(array[i]));
                     System.out.println();
-                    break;
+                    l++;
+                    r--;
                 }else if(array[l]+array[r] < array[i]){
                     l++;
                 }else{

@@ -62,10 +62,10 @@ public class InvertBinaryTree {
             if (p.right != null) {
                 queue.add(p.right);
             }
-            // swap the left child with the right child
-            TreeNode temp = root.left;
-            root.left = root.right;
-            root.right = temp;
+            // Mirror each dequeued node once, not the root on every iteration.
+            TreeNode temp = p.left;
+            p.left = p.right;
+            p.right = temp;
         }
         
         return root;
@@ -83,9 +83,9 @@ public class InvertBinaryTree {
             TreeNode curr = stack.pollLast();
             
             //swap the left with the right child
-            TreeNode t = root.left;
-            root.left = root.right;
-            root.right = t;
+            TreeNode t = curr.left;
+            curr.left = curr.right;
+            curr.right = t;
     
             // enqueue right child of the popped node
             if(curr.right != null) stack.add(curr.right);

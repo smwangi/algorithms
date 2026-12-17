@@ -48,8 +48,9 @@ public class StrRemoveAdjacentDups {
             }
         }
         StringBuilder sb = new StringBuilder();
-        while (!stack.isEmpty()) {
-            sb.append(stack.pop());
+        // Iterate bottom to top; popping would reverse the surviving letters.
+        for (char c : stack) {
+            sb.append(c);
         }
         return sb.toString();
     }

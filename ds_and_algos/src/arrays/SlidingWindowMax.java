@@ -71,6 +71,9 @@ public class SlidingWindowMax {
      * No extra space is required.
      */
     static void printKMax(int[] arr, int n, int k){
+        if (k <= 0 || k > n) {
+            return;
+        }
         int j,max;
         for(int i = 0; i <= n-k; i++){
             max = arr[i];
@@ -85,12 +88,14 @@ public class SlidingWindowMax {
     // This approach takes O(N * K) which would give a time limit for large values of K
     static int[] maxSlidingWindow(int[] arr, int k) {
         int n = arr.length;
-        if (n == 0) return new int[0];
-        if (n * k == 0) return new int[0];
+        if (k <= 0 || k > n) {
+            return new int[0];
+        }
         int[] result = new int[n - k + 1];// 9 - 3 + 1 = 7
         for (int i = 0; i < n - k + 1; i++) {
             int max = Integer.MIN_VALUE;
-            for (int j = 1; j < i + k; j++) {
+            // The window starting at i covers exactly [i, i + k).
+            for (int j = i; j < i + k; j++) {
                 max = Math.max(max, arr[j]);
             }
             result[i] = max;
@@ -112,7 +117,7 @@ public class SlidingWindowMax {
      */
     static int[] slidingWindowMax(int[] nums, int k) {
         int n = nums.length;
-        if (n == 0 || k <= 0) {
+        if (k <= 0 || k > n) {
             return new int[0];
         }
         int[] result = new int[n - k + 1];
@@ -155,7 +160,7 @@ public class SlidingWindowMax {
      * @return
      */
     static int[] slidingWindowMaxDP(int[] nums, int k) {
-        if (nums == null || nums.length == 0 || k <=0) {
+        if (nums == null || k <= 0 || k > nums.length) {
             return new int[0];
         }
 
@@ -170,7 +175,8 @@ public class SlidingWindowMax {
         for (int i = 1; i < n; i++) {
             maxLeft[i] = (i % k == 0) ? nums[i] : Math.max(maxLeft[i - 1], nums[i]);
             int j = n - i - 1;
-            maxRight[j] = (j % k == 0) ? nums[j] : Math.max(maxRight[j + 1], nums[j]);
+            // Right-to-left maxima restart at each block's last index, not its first.
+            maxRight[j] = (j + 1) % k == 0 ? nums[j] : Math.max(maxRight[j + 1], nums[j]);
         }
 
         for (int i = 0, j = 0; i + k <= n; i++) {

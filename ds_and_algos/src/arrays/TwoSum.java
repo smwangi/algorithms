@@ -14,16 +14,16 @@ import java.util.Map;
 public class TwoSum {
 
 	// Check every pair. O(n^2) time, O(1) space.
-	public static int[] bruteForce(int[] nums, int target) {
-		for (int i = 0; i < nums.length; i++) {
-			for (int j = i + 1; j < nums.length; j++) {
-				if (nums[i] + nums[j] == target) {
-					return new int[]{i, j};
-				}
-			}
-		}
-		return new int[0];
-	}
+    public static int[] bruteForce(int[] nums, int target) {
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                if ((long) nums[i] + nums[j] == target) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+        return new int[0];
+    }
 
 	/**
 	 * One-pass Hash Table
@@ -38,18 +38,19 @@ public class TwoSum {
 	 * Space complexity : O(n). The extra space required depends on the number of items stored in the hash table,
 	 * which stores at most n elements.
 	 */
-	public static int[] onePassHash(int[] nums, int target) {
-		Map<Integer, Integer> seen = new HashMap<>();
+    public static int[] onePassHash(int[] nums, int target) {
+        Map<Long, Integer> seen = new HashMap<>();
 
-		for (int i = 0; i < nums.length; i++) {
-			Integer complement = seen.get(target - nums[i]);
-			if (complement != null) {
-				return new int[]{complement, i};
-			}
-			seen.put(nums[i], i);
-		}
-		return new int[0];
-	}
+        for (int i = 0; i < nums.length; i++) {
+            // Compute the complement before narrowing: MAX_VALUE + 1 is not MIN_VALUE.
+            Integer complement = seen.get((long) target - nums[i]);
+            if (complement != null) {
+                return new int[]{complement, i};
+            }
+            seen.put((long) nums[i], i);
+        }
+        return new int[0];
+    }
 
 	/**
 	 * Given an array A of integers and integer K, return the maximum S such that there exists i < j with
@@ -58,21 +59,22 @@ public class TwoSum {
 	 * Input: A = [34,23,1,24,75,33,54,8], K = 60
 	 * Output: 58 (34 + 24)
 	 */
-	public static int twoSumLessThanK(int[] A, int K) {
-		int[] sorted = A.clone();
-		Arrays.sort(sorted);
-		// put pointers at begin/end
-		int l = 0, r = sorted.length - 1;
-		int ans = -1;
-		while (l < r) {
-			int curSum = sorted[l] + sorted[r];
-			if (curSum < K) {
-				ans = Math.max(ans, curSum);
-				l++;
-			} else {
-				r--;
-			}
-		}
-		return ans;
-	}
+    public static int twoSumLessThanK(int[] A, int K) {
+        int[] sorted = A.clone();
+        Arrays.sort(sorted);
+        // put pointers at begin/end
+        int l = 0, r = sorted.length - 1;
+        // -1 is the no-pair result, not a lower bound on valid negative sums.
+        long ans = Long.MIN_VALUE;
+        while (l < r) {
+            long curSum = (long) sorted[l] + sorted[r];
+            if (curSum < K) {
+                ans = Math.max(ans, curSum);
+                l++;
+            } else {
+                r--;
+            }
+        }
+        return ans == Long.MIN_VALUE ? -1 : (int) ans;
+    }
 }

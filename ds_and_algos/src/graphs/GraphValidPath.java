@@ -1,23 +1,19 @@
 package graphs;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
 public class GraphValidPath {
-    private boolean found = false;
     public boolean validPath(int n, int[][] edges, int source, int destination) {
         // Edge Cases
         if (source == destination) {
             return true;
         }
-        found = false;
-
         Map<Integer, List<Integer>> map = new HashMap<>();
-        boolean[] visited = new boolean[n];
 
         for (int[] edge : edges) {
             if (!map.containsKey(edge[0])) {
@@ -31,47 +27,23 @@ public class GraphValidPath {
             map.get(edge[1]).add(edge[0]);
         }
 
-        dfs(map, visited, source, destination);
-        return found;
-    }
-
-    private boolean bfs(Map<Integer, List<Integer>> map, Integer source, int destination) {
-        Queue<Integer> q = new LinkedList<>();
-        boolean[] visited = new boolean[map.size()];
+        // A long chain can exhaust the call stack. Queue each vertex at most once.
+        Queue<Integer> q = new ArrayDeque<>();
+        boolean[] visited = new boolean[n];
+        visited[source] = true;
         q.add(source);
 
         while (!q.isEmpty()) {
-            int popped = q.poll();
-
-            if (visited[popped] == true)
-                continue;
-
-            visited[popped] = true;
-            List<Integer> neighbors = map.get(popped);
-
-            for (int neigh  :   neighbors) {
-                if (neigh == destination) return true;
-
-                q.add(neigh);
+            for (int neighbor : map.getOrDefault(q.remove(), List.of())) {
+                if (neighbor == destination) {
+                    return true;
+                }
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    q.add(neighbor);
+                }
             }
         }
         return false;
-    }
-
-    private void dfs(Map<Integer, List<Integer>> map, boolean[] visited, int source, int dest) {
-        if (visited[source] || found) {
-            return;
-        }
-        visited[source] = true;
-
-        for (int neig : map.getOrDefault(source, List.of())) {
-            if (neig == dest) {
-                found = true;
-                break;
-            }
-            if (!visited[neig]) {
-                dfs(map, visited, neig, dest); // check again
-            }
-        }
     }
 }

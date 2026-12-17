@@ -1,5 +1,6 @@
 package strings;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -98,29 +99,28 @@ public class SherlockandValidString {
 
     static String isValid(String s) {
 
-        String result = "YES";
-        int del_count = 0;
         Map<Character,Integer> map = new HashMap<>();
         for (int i = 0; i < s.length();i++){
             map.put(s.charAt(i),map.getOrDefault(s.charAt(i),0)+1);
         }
 
-        int current = 0;
-        for (Map.Entry<Character,Integer> entry : map.entrySet()){
-            int temp = entry.getValue();
-            if(current == 0){
-                current = temp;
-            }
-            else {
-                int diff = Math.abs(current - temp);
-                if((int)entry.getValue() > 1 && diff > 0){
-                    del_count +=diff;
-                }else if((int)entry.getValue() == 1 && diff > 0) {
-                    del_count++;
-                }
-            }
+        // Count how many letters have each frequency; the first letter might
+        // itself be the exception, as in "aaabbcc".
+        Map<Integer, Integer> frequencies = new HashMap<>();
+        for (int count : map.values()) {
+            frequencies.merge(count, 1, Integer::sum);
         }
-        if(del_count > 1)result = "NO";
-        return result;
+        if (frequencies.size() <= 1) {
+            return "YES";
+        }
+        if (frequencies.size() > 2) {
+            return "NO";
+        }
+        int low = Collections.min(frequencies.keySet());
+        int high = Collections.max(frequencies.keySet());
+        // One deletion can remove a lone singleton or trim one extra copy.
+        boolean removeLetter = low == 1 && frequencies.get(low) == 1;
+        boolean trimLetter = high == low + 1 && frequencies.get(high) == 1;
+        return removeLetter || trimLetter ? "YES" : "NO";
     }
 }

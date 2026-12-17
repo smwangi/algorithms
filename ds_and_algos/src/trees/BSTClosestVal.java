@@ -34,7 +34,8 @@ public class BSTClosestVal {
         int closestValue = currentNode.value;
         
         while (currentNode != null) {
-            double currentDiff = Math.abs(target - currentNode.value);
+            // Extreme int keys can be more than Integer.MAX_VALUE apart.
+            double currentDiff = Math.abs((long) target - currentNode.value);
             if (currentDiff < minDiff) {
                 minDiff = currentDiff;
                 closestValue = currentNode.value;
@@ -52,7 +53,7 @@ public class BSTClosestVal {
     
     //Recursive
     static int findClosestValueInBst(BST tree, int target, int closest) {
-        if (Math.abs(target - closest) > Math.abs(target - tree.value)) {
+        if (Math.abs((long) target - closest) > Math.abs((long) target - tree.value)) {
             closest = tree.value;
         }
         if (target < tree.value && tree.left != null) {
@@ -68,8 +69,8 @@ public class BSTClosestVal {
       public int value;
       public BST left, right;
       
-      public BST(int value) {
-      
-      }
+        public BST(int value) {
+            this.value = value;
+        }
     }
 }

@@ -82,9 +82,10 @@ public class ReverseLinkedList {
      */
     private Node reverseRecursively(Node node) {
         Node newHead;
-        //base case -  tail of original linked list
-        if ((node.next == null))
+        // An empty list or a single node is already reversed.
+        if (node == null || node.next == null) {
             return node;
+        }
         newHead = reverseRecursively(node.next);
         //reverse the link e.g C->D->null will be null
         node.next.next = node;
@@ -103,7 +104,7 @@ public class ReverseLinkedList {
         Node forward = null;
         
         //traversing the linked list until there is no more element
-        while (current.next != null) {
+        while (current != null) {
             //Saving reference of next node, since we are changing current node
             forward = current.next;
             
@@ -114,8 +115,7 @@ public class ReverseLinkedList {
             //Advancing to the next node
             current = forward;
         }
-        head = current;
-        head.next = prev;
+        head = prev;
     }
     
     static public void printList(Node node) {

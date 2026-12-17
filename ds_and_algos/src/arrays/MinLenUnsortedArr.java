@@ -22,6 +22,31 @@ public class MinLenUnsortedArr {
     
     }
     static void printUnsorted(int[] arr, int n) {
-        // step 1(a) of above algo
+        int start = 0;
+        while (start + 1 < n && arr[start] <= arr[start + 1]) {
+            start++;
+        }
+        if (start + 1 >= n) {
+            System.out.println("Array is already sorted");
+            return;
+        }
+        int end = n - 1;
+        while (arr[end - 1] <= arr[end]) {
+            end--;
+        }
+        int min = arr[start];
+        int max = arr[start];
+        for (int i = start + 1; i <= end; i++) {
+            min = Math.min(min, arr[i]);
+            max = Math.max(max, arr[i]);
+        }
+        // After sorting, min and max will sit at the edges. Make room for both.
+        while (start > 0 && arr[start - 1] > min) {
+            start--;
+        }
+        while (end + 1 < n && arr[end + 1] < max) {
+            end++;
+        }
+        System.out.println("The unsorted subarray lies between indexes " + start + " and " + end);
     }
 }

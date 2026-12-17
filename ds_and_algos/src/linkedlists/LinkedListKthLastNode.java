@@ -23,6 +23,10 @@ public class LinkedListKthLastNode {
     }
 
     public static LinkedListKthLastNode kthLastNode(int k, LinkedListKthLastNode head){
+        // Positions are one-based: k = 1 means the tail.
+        if (head == null || k < 1) {
+            return null;
+        }
         //STEP 1, Get the length of the list
         //Start 1 not 0
         // else we would fail to count the head node
@@ -38,6 +42,9 @@ public class LinkedListKthLastNode {
         //STEP 2, walk to the target node
         //Calculate how far to go from the head, to get to the kth to last node
         int howFarToGo = listLength - k;
+        if (howFarToGo < 0) {
+            return null;
+        }
         currentNode = head;
         for (int i = 0; i < howFarToGo;i++){
             currentNode = currentNode.next;

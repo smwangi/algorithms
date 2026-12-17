@@ -46,7 +46,8 @@ public class MissingLetter {
 
     public static char findMissingLetter2(char[] a)
     {
-        for (int i = 0; i < a.length; i++) {
+        // Compare neighboring pairs only while the right neighbor exists.
+        for (int i = 0; i + 1 < a.length; i++) {
             if ((int)a[i+1] != (int)a[i] + 1) {
                 return (char)(((int)a[i]) + 1);
             }

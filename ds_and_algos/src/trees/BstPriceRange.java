@@ -74,7 +74,8 @@ public class BstPriceRange {
 
             if (product.price < root.product.price) {
                 root.left = insertRec(root.left, product);
-            } else if (product.price > root.product.price) {
+            } else {
+                // Different products can share a price; keep ties on the right.
                 root.right = insertRec(root.right, product);
             }
 
@@ -100,7 +101,7 @@ public class BstPriceRange {
                 System.out.println(root.product.name + " - " + root.product.price);
             }
 
-            if (root.product.price < high) {
+            if (root.product.price <= high) {
                 printPriceRangeRec(root.right, low, high);
             }
         }

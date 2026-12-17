@@ -44,7 +44,10 @@ public class NthStairCase {
 
     }
     public int getWays(int n) {
-        if(n <= 1) return n;
+        // Reaching zero finishes one route, e.g. the single jump 2 -> 0.
+        if (n <= 1) {
+            return 1;
+        }
 
         int result = 0;
         for (int i = 1; (i <= 2 && i <= n); i++)

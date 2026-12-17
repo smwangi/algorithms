@@ -1,6 +1,7 @@
 package arrays;
 
-import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Time Complexity: O(n)
@@ -14,32 +15,15 @@ public class RemoveArrayDuplicates {
         System.out.println(removeDuplicatesUnSortedArr(arr));
     }
     
-    // check if the ith element is not equal to
-    // the (i+1)th element, then add that element
-    // at the jth index in the same array
-    // which indicates that te particular element
-    // will only be added once in the array
     static int removeDuplicatesUnSortedArr(int[] arr) {
-        int[] temp = new int[arr.length];
-        int n = arr.length;
-        if(n == 0 || n == 1) return n;
+        Set<Integer> seen = new HashSet<>();
         int j = 0;
-        for (int i = 0; i < n-1; i++) {
-            if (arr[i] != arr[i+1]) {
-                temp[j++] = arr[i];
+        // In an unsorted array duplicates may be far apart. Keep the first occurrence.
+        for (int value : arr) {
+            if (seen.add(value)) {
+                arr[j++] = value;
             }
         }
-    
-        // Store the last element as whether
-        // it is unique or repeated, it hasn't
-        // stored previously
-        temp[j++] = arr[n-1];
-        System.out.println("J: "+j);
-        for (int i = 0; i < j; i++) {
-            arr[i] = temp[i];
-        }
-        System.out.println(Arrays.toString(arr));
-        System.out.println(Arrays.toString(temp));
         return j;
     }
 }

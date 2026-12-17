@@ -79,18 +79,25 @@ public class CombinationSum {
     }
     
     private void backtrack(List<List<Integer>> result, int[] candidates, int target, List<Integer> prefix, int startAt) {
-        if (target < 0)
-            return;
-        if (target == 0)
+        if (target == 0) {
             result.add(new ArrayList<>(prefix));
-        else {
-            for (int i = startAt; i < candidates.length; i++) {
+            return;
+        }
+        for (int i = startAt; i < candidates.length; i++) {
+            if (movesTowardZero(candidates[i], target)) {
                 prefix.add(candidates[i]);
-                backtrack(result, candidates, target-candidates[i], prefix, i);
+                backtrack(result, candidates, target - candidates[i], prefix, i);
                 prefix.remove(prefix.size() - 1);
             }
         }
     }
+
+    // Unlimited reuse requires progress. A zero or a cancelling pair of signs could
+    // be added forever to any solution, contradicting the finite-answer guarantee.
+    private boolean movesTowardZero(int candidate, int target) {
+        return (candidate > 0 && candidate <= target) || (candidate < 0 && candidate >= target);
+    }
+
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         List<List<Integer>> result = new ArrayList<>();
         dfs(result, candidates, target, new ArrayList<Integer>(), 0);
@@ -102,7 +109,7 @@ public class CombinationSum {
             return;
         }
         for (int i = start; i < candidates.length; i++) {
-            if (target - candidates[i] >= 0) {
+            if (movesTowardZero(candidates[i], target)) {
                 combo.add(candidates[i]);
                 dfs(result, candidates, target - candidates[i], combo, i);
                 combo.remove(combo.size() - 1);

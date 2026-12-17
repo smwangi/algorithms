@@ -56,7 +56,7 @@ public class MajorityElement {
     {
         if (high >= low)
         {
-            int mid = (low + high)/2;  /*low + (high - low)/2;*/
+            int mid = low + (high - low) / 2;
   
             /* Check if arr[mid] is the first occurrence of x.
                 arr[mid] is first occurrence if x is one of the following
@@ -88,10 +88,7 @@ public class MajorityElement {
             return false;
         
         /* check if the element is present more than n/2 times */
-        if (((i + n/2) <= (n -1)) && arr[i + n/2] == x)
-            return true;
-        else
-            return false;
+        return i < n - n / 2 && arr[i + n / 2] == x;
     }
     
     /**

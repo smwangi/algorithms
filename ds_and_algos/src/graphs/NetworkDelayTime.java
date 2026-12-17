@@ -1,7 +1,6 @@
 package graphs;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,13 +16,13 @@ import java.util.Set;
  * if impossible for all nodes to receive the signal.
  */
 public class NetworkDelayTime {
+    private record Arrival(int node, long time) {}
+
     public int networkDelayTime(int[][] times, int n, int k) {
         // Create an adjacency list
         Map<Integer, List<int[]>> adjacency = new HashMap<>();
         //Store source as key, and destination and time as values
         for (int[] time : times) {
-            //print the adjacency dictionary
-            printAdjacency(adjacency);
             int source = time[0];
             int destination = time[1];
             int travelTime = time[2];
@@ -31,38 +30,26 @@ public class NetworkDelayTime {
                     source,
                     key -> new ArrayList<>()).add(new int[] {destination, travelTime});
         }
-        // Print the adjacency dictionary
-        printAdjacency(adjacency);
-
-        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
-        pq.offer(new int[] {0, k});
+        PriorityQueue<Arrival> pq = new PriorityQueue<>(Comparator.comparingLong(Arrival::time));
+        pq.offer(new Arrival(k, 0));
         Set<Integer> visited = new HashSet<>();
 
-        System.out.println("\t pq element: " + Arrays.toString(pq.poll()));
-        System.out.println("\t visited set:" + visited);
-        return -1;
-    }
-
-    private  static void printAdjacency(Map<Integer, List<int[]>> adjacency) {
-        System.out.print("\t Adjacency dictionary: {");
-        boolean isFirst = true;
-        for (Map.Entry<Integer, List<int[]>> entry : adjacency.entrySet()) {
-            if (!isFirst) {
-                System.out.print(", ");
+        while (!pq.isEmpty()) {
+            Arrival current = pq.poll();
+            // The first arrival popped for a node is its earliest, not necessarily
+            // the first one queued: a two-hop route can beat a slow direct edge.
+            if (!visited.add(current.node())) {
+                continue;
             }
-            int source = entry.getKey();
-            List<int[]> destinations = entry.getValue();
-            System.out.print(source + ": [");
-            for (int i = 0; i < destinations.size(); i++) {
-                int[] destination = destinations.get(i);
-                System.out.print("(" + destination[0]+", " + destination[1]+ "0");
-                if (i < destinations.size() - 1) {
-                    System.out.print(", ");
+            if (visited.size() == n) {
+                return Math.toIntExact(current.time());
+            }
+            for (int[] edge : adjacency.getOrDefault(current.node(), List.of())) {
+                if (!visited.contains(edge[0])) {
+                    pq.offer(new Arrival(edge[0], current.time() + edge[1]));
                 }
             }
-            System.out.print("]");
-            isFirst = false;
         }
-        System.out.println("}");
+        return -1;
     }
 }

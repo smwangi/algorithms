@@ -29,20 +29,38 @@ public class ImplementQueue {
         
         public QueueImp(Node first, Node last) {
             this.first = first;
-            this.last = last;
+            this.last = first;
+            // Keep any existing links. The demo passes two separate nodes, so
+            // connect the supplied tail only if it isn't already in the chain.
+            if (first != null) {
+                while (this.last.next != null && this.last != last) {
+                    this.last = this.last.next;
+                }
+                if (last != null && this.last != last) {
+                    this.last.next = last;
+                    this.last = last;
+                }
+            }
         }
         
         public void enqueue(int data) {
+            Node node = new Node(data);
             if (first == null) {
-                last = new Node(data);
-                first = last;
+                first = node;
+            } else {
+                last.next = node;
             }
+            last = node;
         }
         
         public int dequeue() {
             if (first != null) {
                 int item = first.data;
                 first = first.next;
+                // In an empty queue neither endpoint may refer to a removed node.
+                if (first == null) {
+                    last = null;
+                }
                 return item;
             }
             return -1;

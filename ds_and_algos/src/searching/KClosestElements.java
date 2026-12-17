@@ -40,7 +40,7 @@ public class KClosestElements {
         int left = 0;
         int right = arr.length - 1;
         while (right - left >= k) {
-            if (Math.abs(arr[left] - x) > Math.abs(arr[right] - x)) {
+            if (Math.abs((long) arr[left] - x) > Math.abs((long) arr[right] - x)) {
                 left++;
             } else {
                 right--;

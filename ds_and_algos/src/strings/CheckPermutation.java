@@ -36,14 +36,15 @@ public class CheckPermutation {
         if (s1.length() != s2.length()) {
             return false;
         }
-        int[] characters = new int[128];
+        // Each Java char uses its own bucket, including spaces and uppercase letters.
+        int[] characters = new int[Character.MAX_VALUE + 1];
         for (int i = 0; i < s1.length(); i++) {
-            characters[s1.charAt(i) - 'a']++;
+            characters[s1.charAt(i)]++;
         }
         for (int i = 0; i < s2.length(); i++) {
-            characters[s2.charAt(i) - 'a']--;
-            if (characters[s2.charAt(i)] < 0)
+            if (--characters[s2.charAt(i)] < 0) {
                 return false;
+            }
         }
         return true;
     }

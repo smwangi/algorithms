@@ -1,85 +1,54 @@
 package interviews;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.regex.Pattern;
 
 public class SafCom {
     public static final int MAX = Integer.MAX_VALUE;
     public static final int MIN = 0;
     private static final Pattern NUMBER = Pattern.compile("\\d+");
-    private static final Stack<Integer> stack = new Stack<>();
-    private static final Map<String,Runnable> ACTION;
-    static {
-        ACTION = new HashMap<>();
-        ACTION.put("POP", SafCom::pop);
-        ACTION.put("DUP", SafCom::dup);
-        ACTION.put("+", SafCom::add);
-        ACTION.put("-", SafCom::sub);
-    }
 
     public static void main(String[] args) {
-        String s = "13 DUP 4 POP 5 DUP + DUP + -";
-        SafCom saf = new SafCom();
-        System.out.println(saf.solution(s));
+        System.out.println(new SafCom().solution("13 DUP 4 POP 5 DUP + DUP + -"));
     }
 
-
-
-    public int solution(String S) {
-        try {
-            Arrays.stream(S.split(" ")).forEach(this::executeCmd);
-            return pop();
-        } catch (IllegalArgumentException e) {
-            return -1;
+    /** Each program starts with an empty stack. Invalid operations and an empty result return -1. */
+    public int solution(String program) {
+        Deque<Integer> stack = new ArrayDeque<>();
+        for (String token : program.strip().split("\\s+")) {
+            if (NUMBER.matcher(token).matches()) {
+                try {
+                    stack.push(Integer.parseInt(token));
+                } catch (NumberFormatException outOfRange) {
+                    return -1;
+                }
+                continue;
+            }
+            if (stack.isEmpty()) {
+                return -1;
+            }
+            switch (token) {
+                case "POP" -> stack.pop();
+                case "DUP" -> stack.push(stack.peek());
+                case "+", "-" -> {
+                    if (stack.size() < 2) {
+                        return -1;
+                    }
+                    // Subtraction uses the top value first. Widen before adding to detect overflow.
+                    long top = stack.pop();
+                    long next = stack.pop();
+                    long result = token.equals("+") ? top + next : top - next;
+                    if (result < MIN || result > MAX) {
+                        return -1;
+                    }
+                    stack.push((int) result);
+                }
+                default -> {
+                    return -1;
+                }
+            }
         }
-    }
-
-    private void executeCmd(String s) {
-        if (NUMBER.matcher(s).matches()) {
-            push(Integer.parseInt(s));
-        } else {
-            ACTION.get(s).run();
-        }
-    }
-
-    private static void push(int i) {
-        inRange(i);
-        stack.push(i);
-    }
-
-    private static int pop() {
-        return stack.pop();
-    }
-
-    private static void dup() {
-        hasElements(1);
-        push(stack.peek());
-    }
-
-    private static void add() {
-        hasElements(2);
-        push(stack.pop() + stack.pop());
-    }
-
-    private static void sub() {
-        hasElements(2);
-        push(stack.pop() - stack.pop());
-    }
-
-    private static int hasElements(int cnt) {
-        if(stack.size() < cnt){
-            throw new IllegalArgumentException("Not enough elements available for processing");
-        }
-        return cnt;
-    }
-
-    private static int inRange(int val){
-        if(val < MIN || val > MAX){
-            throw new IllegalArgumentException("Input under/overflow");
-        }
-        return val;
+        return stack.isEmpty() ? -1 : stack.peek();
     }
 }

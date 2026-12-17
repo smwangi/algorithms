@@ -12,18 +12,24 @@ public class HourGlass {
                 {0,0,0,2,0,0},
                 {0,0,1,2,4,0},
         };
-        hourglassSum(arr);
+        System.out.println(hourglassSum(arr));
     }
 
     static int hourglassSum(int[][] arr) {
-        int maxSum = Integer.MIN_VALUE;
-        for (int row = 0; row < arr.length; row++){
-            for (int col = 0;col < 3;col++){
-                System.out.println(arr[row][col]+" ");
-            }
-            System.out.println();
+        if (arr.length < 3 || arr[0].length < 3) {
+            throw new IllegalArgumentException("An hourglass needs at least three rows and columns");
         }
-
-        return maxSum;
+        // Treat each interior cell as the center. Only the top and bottom rows use all three columns.
+        long maxSum = Long.MIN_VALUE;
+        for (int row = 1; row < arr.length - 1; row++) {
+            for (int col = 1; col < arr[0].length - 1; col++) {
+                long sum = arr[row][col];
+                for (int c = col - 1; c <= col + 1; c++) {
+                    sum += (long) arr[row - 1][c] + arr[row + 1][c];
+                }
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return Math.toIntExact(maxSum);
     }
 }

@@ -68,6 +68,8 @@ public class SortArr012 {
                     hi--;
                     break;
                 }
+                default:
+                    throw new IllegalArgumentException("Expected 0, 1 or 2, got " + a[mid]);
             }
         }
     }

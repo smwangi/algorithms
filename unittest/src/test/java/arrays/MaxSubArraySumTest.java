@@ -16,6 +16,7 @@ class MaxSubArraySumTest {
                 Arguments.of(new int[]{5, 4, -1, 7, 8}, 23),
                 Arguments.of(new int[]{5}, 5),
                 Arguments.of(new int[]{-1, -2}, -1),
+                Arguments.of(new int[]{Integer.MIN_VALUE, -1}, -1),
                 Arguments.of(new int[]{-3, -1, -2}, -1),
                 Arguments.of(new int[]{1, 2, 3}, 6),
                 Arguments.of(new int[]{5, -9, 6}, 6)

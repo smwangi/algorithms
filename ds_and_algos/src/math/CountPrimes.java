@@ -8,10 +8,11 @@ public class CountPrimes {
     }
     
     static int countPrime(int n) {
+        if (n <= 2) {
+            return 0;
+        }
         n = n - 1;
         ArrayList<Integer> primes = new ArrayList<>();
-        if (n <= 1)
-            return 0;
         if (n == 2)
             return 1;
         if (n == 3)

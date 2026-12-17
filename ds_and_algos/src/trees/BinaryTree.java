@@ -2,6 +2,7 @@ package trees;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,6 +12,7 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.Stack;
+import java.util.TreeMap;
 
 public class BinaryTree {
     int max_width;
@@ -217,6 +219,9 @@ public class BinaryTree {
     static int goal;
     static double min = Double.MAX_VALUE;
     public static int closestValue(Node<Double> root, double target) {
+        // Seed each search from its own root, not a previous exact match.
+        goal = root.data.intValue();
+        min = Math.abs(root.data - target);
         helper(root, target);
         return goal;
     }
@@ -242,20 +247,16 @@ public class BinaryTree {
         int result = root.data.intValue();
         
         while (root != null) {
-            if (target > root.data) {
-                double diff = Math.abs(root.data - target);
-                if (diff < min) {
-                    min = Math.min(min, diff);
-                    result = root.data.intValue();
-                } else if (target < root.data) {
-                    if (diff < min) {
-                        min = Math.min(min, diff);
-                        result = root.data.intValue();
-                    }
-                } else {
-                    return root.data.intValue();
-                }
+            double diff = Math.abs(root.data - target);
+            if (diff < min) {
+                min = diff;
+                result = root.data.intValue();
             }
+            if (diff == 0) {
+                break;
+            }
+            // Only the subtree on the target's side can improve this distance.
+            root = target < root.data ? root.left : root.right;
         }
         return result;
     }
@@ -313,8 +314,17 @@ public class BinaryTree {
         stack.push(root);
         
         while (!stack.isEmpty()) {
-        
+            Node<Integer> node = stack.pop();
+            list.add(node.data);
+            if (node.left != null) {
+                stack.push(node.left);
+            }
+            if (node.right != null) {
+                stack.push(node.right);
+            }
         }
+        // A stack visits root, right, left here. Reversing gives left, right, root.
+        Collections.reverse(list);
         return list;
     }
     
@@ -390,40 +400,30 @@ public class BinaryTree {
      * The standard algorithm for performing BFS on trees is level order traversal.
      */
     int findMinDepth2(Node<?> root) {
-        // base case
-        /*if (root == null) {
+        if (root == null) {
             return 0;
         }
-    
-        // create an empty queue and push the root node with a depth of 1
-        Queue<QueueNode> q = new ArrayDeque<>();
-        q.add(new QueueNode(root, 1));
-    
-        // run till queue is empty`
-        while (!q.isEmpty())
-        {
-            // dequeue front node
-            Node<?> node = q.peek().node;
-            int depth = q.peek().depth;
-        
-            q.poll();
-        
-            // if the popped node is a leaf node, return its depth
-            if (isLeaf(node)) {
-                return depth;
+        Queue<Node<?>> queue = new ArrayDeque<>();
+        queue.add(root);
+        int depth = 0;
+        while (!queue.isEmpty()) {
+            depth++;
+            // Children added during this loop belong to the next level.
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                Node<?> node = queue.remove();
+                if (node.isLeaf()) {
+                    return depth;
+                }
+                if (node.left != null) {
+                    queue.add(node.left);
+                }
+                if (node.right != null) {
+                    queue.add(node.right);
+                }
             }
-        
-            // enqueue left child of the popped node with +1 depth
-            if (node.left != null) {
-                q.add(new QueueNode(node.left, depth + 1));
-            }
-        
-            // enqueue right child of the popped node with +1 depth
-            if (node.right != null) {
-                q.add(new QueueNode(node.right, depth + 1));
-            }
-        }*/
-        return 0;
+        }
+        return depth;
     }
     boolean isBalancedTree(Node<?> root) {
         //base case
@@ -564,7 +564,29 @@ public class BinaryTree {
      * Hashing is used to check if a node at given horizontal distance is seen or not.
      */
     static void topView(Node<?> root) {
-    
+        if (root == null) {
+            return;
+        }
+        record Position(Node<?> node, int column) {}
+        Queue<Position> queue = new ArrayDeque<>();
+        Map<Integer, Node<?>> visible = new TreeMap<>();
+        queue.add(new Position(root, 0));
+        while (!queue.isEmpty()) {
+            Position current = queue.remove();
+            Node<?> node = current.node();
+            int column = current.column();
+            // Breadth-first order reaches the shallowest node in each column first.
+            visible.putIfAbsent(column, node);
+            if (node.left != null) {
+                queue.add(new Position(node.left, column - 1));
+            }
+            if (node.right != null) {
+                queue.add(new Position(node.right, column + 1));
+            }
+        }
+        for (Node<?> node : visible.values()) {
+            System.out.print(node.data + " ");
+        }
     }
     /**
      * Approach 1
@@ -613,8 +635,8 @@ public class BinaryTree {
         // Right Recursion
         int right = this.recurseTree(currentNode.right, p, q) ? 1 : 0;
     
-        // If the current node is one of p or q
-        int mid = (currentNode == p || currentNode == q) ? 1 : 0;
+        // When p and q are the same node it is its own lowest common ancestor.
+        int mid = (currentNode == p ? 1 : 0) + (currentNode == q ? 1 : 0);
     
     
         // If any two of the flags left, right or mid become True
@@ -627,7 +649,8 @@ public class BinaryTree {
     }
     
     public TreeNode lowestCommonAncestor2(TreeNode root, TreeNode p, TreeNode q) {
-        // Traverse the tree
+        // If either node is missing, there is no common ancestor.
+        this.ans = null;
         this.recurseTree(root, p, q);
         return this.ans;
     }
@@ -647,6 +670,9 @@ public class BinaryTree {
      *
      */
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || p == null || q == null) {
+            return null;
+        }
     
         // Stack for tree traversal
         Deque<TreeNode> stack = new ArrayDeque<>();
@@ -659,7 +685,9 @@ public class BinaryTree {
     
         // Iterate until we find both the nodes p and q
         while (!parent.containsKey(p) || !parent.containsKey(q)) {
-        
+            if (stack.isEmpty()) {
+                return null;
+            }
             TreeNode node = stack.pop();
         
             // While traversing the tree, keep saving the parent pointers.

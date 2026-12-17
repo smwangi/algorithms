@@ -40,13 +40,19 @@ public class MaxProductSubArray {
         int[] maxProduct = new int[nums.length];
         posProduct[0] = negProduct[0] = maxProduct[0] = nums[0];
         for (int i = 1; i < nums.length; i++) {
-            int a = posProduct[i - 1] * nums[i];
-            int b = negProduct[i - 1] * nums[i];
+            int a = extend(posProduct[i - 1], nums[i]);
+            int b = extend(negProduct[i - 1], nums[i]);
             posProduct[i] = Math.max(Math.max(a, b), nums[i]);
             negProduct[i] = Math.min(Math.min(a, b), nums[i]);
             maxProduct[i] = Math.max(posProduct[i], maxProduct[i - 1]);
         }
         return maxProduct[nums.length - 1];
+    }
+
+    // A negative interior product can underflow even when the answer fits. It cannot
+    // turn positive before a zero, or the promised maximum would exceed Integer.MAX_VALUE.
+    private static int extend(int product, int factor) {
+        return (int) Math.max(Integer.MIN_VALUE, (long) product * factor);
     }
     
     /**
@@ -72,12 +78,12 @@ public class MaxProductSubArray {
         int min = ans;
         for (int i = 1; i < nums.length; i++) {
             if (nums[i] >= 0) {
-                max = Math.max(nums[i], nums[i] * max);
-                min = Math.min(nums[i], nums[i] * min);
+                max = Math.max(nums[i], extend(max, nums[i]));
+                min = Math.min(nums[i], extend(min, nums[i]));
             } else {
                 int temp = max;
-                max = Math.max(nums[i], nums[i] * min);
-                min = Math.min(nums[i], nums[i] * temp);
+                max = Math.max(nums[i], extend(min, nums[i]));
+                min = Math.min(nums[i], extend(temp, nums[i]));
             }
             ans = Math.max(ans, max);
         }
@@ -100,8 +106,8 @@ public class MaxProductSubArray {
                 max = min;
                 min = temp;
             }
-            max = Math.max(nums[i] * max, nums[i]);
-            min = Math.min(nums[i] * min, nums[i]);
+            max = Math.max(extend(max, nums[i]), nums[i]);
+            min = Math.min(extend(min, nums[i]), nums[i]);
             ans = Math.max(ans, max);
         }
         return ans;

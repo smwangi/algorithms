@@ -6,8 +6,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
-import java.util.Set;
-import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 public class TopKElementsInArray {
@@ -20,25 +18,26 @@ public class TopKElementsInArray {
         findTopKQ(list,k).forEach(x -> System.out.print(x+" "));
     }
 
-    //O(logn)
+    // Sort all entries, not just distinct values: the largest two in [5, 5, 1] are [5, 5].
     public static List<Integer> findTopK(List<Integer> input,int k){
-        Set<Integer> sortedSet = new TreeSet<>(Comparator.reverseOrder());
-        sortedSet.addAll(input);
-
-        return sortedSet.stream().limit(k).collect(Collectors.toList());
+        return input.stream().sorted(Comparator.reverseOrder()).limit(k).collect(Collectors.toList());
     }
 
     //Priority Queue
-    private static List<Integer> findTopKQ(List<Integer> input, int k) {
-        PriorityQueue<Integer> maxHeap = new PriorityQueue<>();
+    static List<Integer> findTopKQ(List<Integer> input, int k) {
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
-        input.forEach(num -> {
-            maxHeap.add(num);
-
-            if(maxHeap.size() > k)
-                maxHeap.poll();
-        });
-        List<Integer> topKList = new ArrayList<>(maxHeap);
+        for (int num : input) {
+            minHeap.add(num);
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
+        }
+        // Only the head of a heap is guaranteed to be in order. Drain it before reversing.
+        List<Integer> topKList = new ArrayList<>();
+        while (!minHeap.isEmpty()) {
+            topKList.add(minHeap.remove());
+        }
         Collections.reverse(topKList);
 
         return topKList;

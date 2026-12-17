@@ -2,14 +2,11 @@ package strings;
 
 
 import java.math.BigInteger;
-import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentSkipListSet;
 
 /**
  * Two String are isomorphic if all occurences of each character in X can be replaced with another
@@ -79,54 +76,45 @@ public class IsomorphicStrings {
     }
 
     public static int findDivisibleNum(int k) {
-        Set<Integer> numList = new ConcurrentSkipListSet<>();
-        numList.add(0);
-        numList.add(1);
-
-        for(int i = 10; i < Integer.MAX_VALUE; i = i * 10) {
-            HashSet<Integer> newList = new LinkedHashSet<>();
-            for(Integer num : numList) {
-                newList.add(num + i);
-            }
-            for(Integer num : newList) {
-                if(num != 0 && num % k == 0) {
-                    return num;
-                }
-            }
-            numList.addAll(newList);
-        }
-        return -1;
+        long multiple = oneZeroMultiple(k, Integer.MAX_VALUE);
+        return multiple == 0 ? -1 : (int) multiple;
     }
     static long smallestOneZeroMultiple(int A)
     {
-        for (long result = 1; result < Long.MAX_VALUE; result++) {
-            String binValue = Long.toBinaryString(result);
-            long toDecimal = Long.parseLong(binValue);
-            if ((toDecimal % A) == 0) {
-                return toDecimal;
+        return oneZeroMultiple(A, Long.MAX_VALUE);
+    }
+
+    private static long oneZeroMultiple(int divisor, long limit) {
+        // Breadth-first order gives 1, 10, 11, 100, ... so the first match is smallest.
+        ArrayDeque<Long> candidates = new ArrayDeque<>();
+        candidates.add(1L);
+        while (!candidates.isEmpty()) {
+            long value = candidates.remove();
+            if (value % divisor == 0) {
+                return value;
+            }
+            // Check before multiplying: an overflow could put negative values in the queue.
+            if (value <= limit / 10) {
+                candidates.add(value * 10);
+                if (value * 10 < limit) {
+                    candidates.add(value * 10 + 1);
+                }
             }
         }
-
-        return 0; // or other sentinal, or throw exception if you like.
+        return 0;
     }
 
     static int  nonNegNumV(String s){
-        if(s == null)
+        if (s == null || s.isEmpty()) {
             return 0;
-
-        System.out.println("STR LEN: "+s.length());
-        double num = Double.longBitsToDouble(Double.doubleToLongBits(new BigInteger(s, 2).doubleValue()));;//new BigInteger(s,2).doubleValue();//Long.parseLong(s,2);
-        int iterations = 0;
-        while (num > 0){
-
-            if(num % 2 == 0){
-                num /=2;
-            }else{
-                num -=1;
-            }
-            iterations++;
         }
-        return iterations;
+        // Each set bit needs one subtraction. Each bit below the top bit needs
+        // one division by two. A double would lose low bits of large inputs.
+        BigInteger number = new BigInteger(s, 2);
+        if (number.signum() <= 0) {
+            return 0;
+        }
+        return number.bitCount() + number.bitLength() - 1;
     }
 
     public static int equalIndices(int[] A) {
@@ -151,85 +139,40 @@ public class IsomorphicStrings {
 
     static int next_number(int num){
 
-        int[] digits = new int[num];
-        int x,y,i;
-        for(i=0; i<10; i++)
-            digits[i]=0;
-
-        int divisor = 10;
-        int multiplier = 1;
-        /* While we have processed all digis of the number */
-        while(num > 0){
-            /* get the rightmost digit in the number */
-            x = num %divisor;
-
-            /* Store it for sorting and finding next higher number than pivot */
-            digits[x]++;
-
-            /* Get the left digit of rightmost digit i.e x */
-            y = (num % (divisor *10))/divisor;
-
- /* If left digit is less than right one,
-     this digit needs to be swapped */
-            if(y !=0  && y<x){
-                for(i=y; i<10; i++){
-                    /* search for number which is least greater than y pivot */
-                    if(digits[i] !=0){
-                        digits[i]--;
-                        digits[y]++;
-                        break;
-                    }
-                }
-                /* Swap that digit with pivot i.e y */
-                num  =  num /100;
-                num = num *100 + i*10 ;
-                break;
-            }
-            else{
-       /* If left digit is greater than right one,
-          just remove the last digit and continue. */
-                num = num/divisor;
-                multiplier *= 10;
-            }
-        }
-        /* If all the digits are in sorted order, there is no number possible */
-        if(num == 0)
+        if (num < 10) {
             return -1;
-
-        /* Restore the number without digits  after pivot */
-        num = num * multiplier;
-        int temp = 0;
-        /*Calculate the number with digits after pivot in non increasing order */
-        for(i=0;i<10;){
-            while(digits[i] != 0){
-                temp = temp + (i) * multiplier;
-                digits[i]--;
-                multiplier/=10;
-            }
-            i++;
         }
-        return num + temp;
+        char[] digits = Integer.toString(num).toCharArray();
+        // The non-increasing suffix is already as large as possible.
+        int pivot = digits.length - 2;
+        while (pivot >= 0 && digits[pivot] >= digits[pivot + 1]) {
+            pivot--;
+        }
+        if (pivot < 0) {
+            return -1;
+        }
+        // Make the smallest possible increase, then minimize the suffix: 1201 -> 1210.
+        int successor = digits.length - 1;
+        while (digits[successor] <= digits[pivot]) {
+            successor--;
+        }
+        ReverseString.swap(digits, pivot, successor);
+        ReverseString.reverse5(digits, pivot + 1, digits.length - 1);
+        long next = Long.parseLong(new String(digits));
+        return next <= Integer.MAX_VALUE ? (int) next : -1;
     }
 
-    static int smallest(int n){
-        int smallestSum = Integer.MAX_VALUE;
-        int p = 0;
-        List<Integer> sm = new ArrayList<>();
-        for(int i = 1000; i > 0; i--){
-            int remainder = i/10;
-            int lastNum = i%10;
-            int s = lastNum + (remainder%10);
-            System.out.println(i+" <> "+s);
-            if(s  < smallestSum){
-                smallestSum = s;
-                p = i;
-                sm.add(i);
-                System.out.println(i+" : "+smallestSum);
-            }
-
+    /** Smallest positive int with digit sum n. Throws ArithmeticException if it does not fit. */
+    static int smallest(int n) {
+        if (n <= 0) {
+            throw new IllegalArgumentException("A positive number needs a positive digit sum");
         }
-        sm.forEach(System.out::println);
-        System.out.println(p+" : "+smallestSum);
-        return p;
+        // Fill the cheapest positions first: for 20, put two 9s on the right and 2 on the left.
+        int nines = (n - 1) / 9;
+        int result = n - 9 * nines;
+        for (int i = 0; i < nines; i++) {
+            result = Math.addExact(Math.multiplyExact(result, 10), 9);
+        }
+        return result;
     }
 }

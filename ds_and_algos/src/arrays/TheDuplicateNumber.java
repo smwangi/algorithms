@@ -1,9 +1,6 @@
 package arrays;
 
 
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * Given an array nums containing n + 1 integers where each integer is between 1 and n (inclusive),
  * prove that at least one duplicate number must exist. Assume that there is only one duplicate number, find the duplicate one.
@@ -32,32 +29,22 @@ public class TheDuplicateNumber {
 
 
     private static int duplicateNum(int[] arr){
-        int dup = 0;
-        Set<Integer> duplicateNum = new HashSet<>();
+        // Each value points to another index. No value points to index 0, so
+        // the first cycle entry has two incoming links and is the duplicate.
+        int slow = 0;
+        int fast = 0;
+        do {
+            slow = arr[slow];
+            fast = arr[arr[fast]];
+        } while (slow != fast);
 
-        for(int i = 0; i< arr.length;i++){
-
-
-            if(!duplicateNum.contains(arr[i])){
-                duplicateNum.add(arr[i]);
-            }else{
-                dup = arr[i];
-                break;
-            }
+        // The meeting point is a whole number of laps from the start in slow steps.
+        // Walking from both positions at equal speed meets at the cycle entry.
+        slow = 0;
+        while (slow != fast) {
+            slow = arr[slow];
+            fast = arr[fast];
         }
-        return dup;
+        return slow;
     }
-    /**
-     * Complexity Analysis
-     *
-     * Time complexity : \mathcal{O}(n)O(n)
-     *
-     * Set in both Python and Java rely on underlying hash tables, so insertion and lookup have amortized constant time complexities.
-     * The algorithm is therefore linear, as it consists of a for loop that performs constant work nn times.
-     *
-     * Space complexity : \mathcal{O}(n)O(n)
-     *
-     * In the worst case, the duplicate element appears twice, with one of its appearances at array index n-1n−1.
-     * In this case, seen will contain n-1n−1 distinct values, and will therefore occupy \mathcal{O}(n)O(n) space.
-     */
 }

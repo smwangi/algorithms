@@ -1,6 +1,7 @@
 package heaps;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Heap {
     public static void main(String[] args) {
@@ -27,44 +28,43 @@ public class Heap {
         int l = 2 * i + 1;
         int r = 2 * i + 2;
         
-        if (l < size && hT.get(l) > hT.get(largest))
+        if (l < size && hT.get(l) > hT.get(largest)) {
             largest = l;
+        }
         
-        if(r < size && hT.get(l) > hT.get(largest))
+        if (r < size && hT.get(r) > hT.get(largest)) {
             largest = r;
+        }
         
         if (largest != i) {
-            hT.set(largest, hT.get(i));
-            
+            // Swapping keeps both values; only the displaced parent can still be out of order.
+            Collections.swap(hT, i, largest);
             heapify(hT, largest);
         }
     }
     
     void insert(ArrayList<Integer> hT, int newNum) {
-        int size = hT.size();
-        if (size == 0) {
-            hT.add(newNum);
-        } else {
-            hT.add(newNum);
-            for (int i = size / 2 - 1; i >= 0; i--) {
-                heapify(hT, i);
+        hT.add(newNum);
+        // The new leaf can only be larger than its ancestors, not its siblings.
+        int child = hT.size() - 1;
+        while (child > 0) {
+            int parent = (child - 1) / 2;
+            if (hT.get(parent) >= hT.get(child)) {
+                break;
             }
+            Collections.swap(hT, child, parent);
+            child = parent;
         }
     }
     
     void deleteNode(ArrayList<Integer> hT, int num) {
-        int size = hT.size();
-        int i;
-        for (i = 0; i < size; i++) {
-            if (num == hT.get(i))
-                break;
+        int i = hT.indexOf(num);
+        if (i == -1) {
+            return;
         }
-        int temp = hT.get(i);
-        hT.set(i, hT.get(size - 1));
-        hT.set(size - 1, temp);
-        
-        hT.remove(size - 1);
-        for (int j = size / 2 - 1; j >= 0; j--) {
+        Collections.swap(hT, i, hT.size() - 1);
+        hT.remove(hT.size() - 1);
+        for (int j = hT.size() / 2 - 1; j >= 0; j--) {
             heapify(hT, j);
         }
     }

@@ -11,8 +11,8 @@ public class TowerOfHanoi {
     }
 
     static void towerOfHanoi(int n, char from, char to, char aux){
-        if(n == 1){
-            System.out.println("Move disk 1 from "+from+" to "+to);
+        // An empty tower needs no moves, including after moving its last disk.
+        if (n <= 0) {
             return;
         }
         towerOfHanoi(n-1, from, aux, to);

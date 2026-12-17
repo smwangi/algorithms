@@ -1,5 +1,7 @@
 package stacksqueues;
 
+import java.util.Arrays;
+import java.util.EmptyStackException;
 import java.util.Stack;
 
 /**
@@ -141,12 +143,10 @@ public class MinStack {
         }
         s.push(x);*/
         mStack.push(x);
-        if (mMinStack.size() != 0) {
-            int min = mMinStack.peek();
-            if (x < min)
-                mMinStack.push(x);
-        } else
+        // Record every copy: popping one 2 from [5, 2, 2] still leaves a minimum of 2.
+        if (mMinStack.isEmpty() || x <= mMinStack.peek()) {
             mMinStack.push(x);
+        }
     }
     // Removes the top element from the stack and returns it
     public void pop() {
@@ -170,7 +170,7 @@ public class MinStack {
         return mStack.peek();
     }
     
-    // Removes the minimum element from the stack in constant time
+    // Reads the minimum element without removing it.
     public int min() {
         return mMinStack.peek();
     }
@@ -185,6 +185,9 @@ public class MinStack {
     }
     
     public void push2(int val) {
+        if (top + 1 == arr.length) {
+            arr = Arrays.copyOf(arr, arr.length * 2);
+        }
         top++;
         arr[top] = val;
     }
@@ -196,13 +199,17 @@ public class MinStack {
     }
     
     public int top2() {
+        if (top == -1) {
+            throw new EmptyStackException();
+        }
         return arr[top];
     }
     
     public int getMin2() {
-        int min = arr[0];
-        for(int i =1; i<=top;i++){
-            if(arr[i]<min){
+        // Only indices 0 through top are live. After the last pop, arr[0] is stale.
+        int min = top2();
+        for (int i = 0; i < top; i++) {
+            if (arr[i] < min) {
                 min = arr[i];
             }
         }
@@ -219,15 +226,9 @@ public class MinStack {
  * int param_4 = obj.getMin();
  */
 
-private Stack<Integer> s2;       // main stack to store elements
-    private Stack<Integer> aux;     // auxiliary stack to store minimum elements
-    
-    // Constructor
-    /*public MinStack()
-    {
-        s = new Stack<>();
-        aux = new Stack<>();
-    }*/
+    // The third implementation needs its own pair of initially empty stacks.
+    private Stack<Integer> s2 = new Stack<>();
+    private Stack<Integer> aux = new Stack<>();
     
     // Inserts a given element on top of the stack
     public void push3(int x)

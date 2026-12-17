@@ -49,10 +49,10 @@ public class ClosestPairofSortedArrays {
      */
     static void closestPair(int[] arr1, int[]arr2,int x ) {
         int z =0 ,y = 0;
-        int min = Integer.MAX_VALUE;
+        long min = Long.MAX_VALUE;
         for (int i = 0; i < arr1.length; i++){
             for (int j = 0; j < arr2.length; j++){
-                int t = Math.abs((arr1[i] + arr2[j]) - x);
+                long t = Math.abs((long) arr1[i] + arr2[j] - x);
                 if (t < min) {
                     min = t;
                     z = arr1[i];
@@ -91,7 +91,7 @@ public class ClosestPairofSortedArrays {
         int m = arr1.length;
         int n = arr2.length;
         // Initialize the diff between pair sum and x.
-        int diff  = Integer.MAX_VALUE;
+        long diff = Long.MAX_VALUE;
 
         // res_l and res_r are result indexes from ar1[] and ar2[] respectively
         int res_l = 0, res_r = 0;
@@ -102,13 +102,14 @@ public class ClosestPairofSortedArrays {
         while (l < m && r >= 0){
             // If this pair is closer to x than the previously
             // found closest, then update res_l, res_r and diff
-            if (Math.abs(arr1[l] + arr2[r] -x ) < diff) {
+            long sum = (long) arr1[l] + arr2[r];
+            if (Math.abs(sum - x) < diff) {
                 res_l = l;
                 res_r = r;
-                diff = Math.abs(arr1[l]+arr2[r] -x);
+                diff = Math.abs(sum - x);
             }
-            // If sum of this pair is more than x, move to smaller side
-            if (Math.abs(arr1[l]+ arr2[r]) > x) {
+            // Only distance uses absolute value. A negative sum may need to increase.
+            if (sum > x) {
                 r--;
             } else {//Move to greater side
                 l++;
@@ -118,7 +119,7 @@ public class ClosestPairofSortedArrays {
     }
 
     static void test(int[] arr, int n){
-        PriorityQueue<Integer> queue = new PriorityQueue<>((a,b) -> b-a);
+        PriorityQueue<Integer> queue = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
         for (int i : arr)
             queue.offer(i);
 

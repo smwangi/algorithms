@@ -90,17 +90,30 @@ public class Sudoku {
     }
     static boolean sudoku2(char[][] grid){
         int n = grid.length;
+        if (n != 9) {
+            return false;
+        }
 
         Set<String> set = new HashSet<>();
 
         for(int row = 0; row < n; row++){
+            if (grid[row].length != 9) {
+                return false;
+            }
             for (int col = 0; col < n; col++){
-                if(grid[row][col] != '.' && !set.add(grid[row][col] + " in row "+row))
+                char digit = grid[row][col];
+                if (digit == '.') {
+                    continue;
+                }
+                // A unique symbol is not necessarily a valid Sudoku digit (e.g. '0').
+                if (digit < '1' || digit > '9') {
                     return false;
-                if(grid[row][col] != '.' && !set.add(grid[row][col] + " in col "+col))
+                }
+                if (!set.add(digit + " in row " + row)
+                        || !set.add(digit + " in col " + col)
+                        || !set.add(digit + " in square " + row / 3 + " " + col / 3)) {
                     return false;
-                if(grid[row][col] != '.' && !set.add(grid[row][col] + " in square "+row/3+ " "+col/3))
-                    return false;
+                }
             }
         }
         return true;

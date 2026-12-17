@@ -28,9 +28,9 @@ public class ShortestPathToGetAllKeys {
 
         int startRow = -1;
         int startCol = -1;
-        int totalKeys = 0;
+        int targetKeyMask = 0;
 
-        // Scan grid to find the starting position and count total keys
+        // Use the actual letters: with only 'c', the target is binary 100, not 001.
         for (int r = 0; r < rows; r++)  {
             for (int c = 0; c < cols; c++)  {
                 char cell = grid[r].charAt(c);
@@ -39,18 +39,15 @@ public class ShortestPathToGetAllKeys {
                     startRow = r;
                     startCol = c;
                 } else if (cell >= 'a' && cell <= 'f') {
-                    totalKeys++;
+                    targetKeyMask |= 1 << (cell - 'a');
                 }
             }
         }
         
         // validate basic entry state invariant
-        if (startRow == -1 || totalKeys == 0) {
+        if (startRow == -1) {
             return -1;
         }
-
-        // Compute target bitmask status: E.g, 3 keys -> binary 111 -> (1 << 3)
-        int targetKeyMask = (1 << totalKeys) - 1;
 
         // Step 2: Initialize BFS queue and visited set
         Queue<State> queue = new ArrayDeque<>();

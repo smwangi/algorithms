@@ -1,12 +1,8 @@
 package heaps;
 
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Collections;
 import java.util.PriorityQueue;
 
 /**
@@ -43,56 +39,37 @@ public class KClosestPointToOrigin {
         closestPointToOrigin.kClosest(points,k);
     }
 
-    static void printClosestPoints(int[][] point,int k){
-       // PriorityQueue<>
-        Map<List<Integer>,Integer> map = new HashMap<>();
-        int[][]r = new int[k][];
-
-        for (int j = 0;j < point.length-1; j++){
-            List<Integer> res = new ArrayList<>();
-            for(int i = 0;i< point[j].length-1;i++){
-
-                int sqDistance = ((point[j][i] * point[j][i]) + (point[j][i+1] * point[j][i+1]));
-                res.add(point[j][i]);
-                res.add(point[j][i+1]);
-                map.put(res,sqDistance);
-            }
+    static void printClosestPoints(int[][] points, int k) {
+        // Queue the points themselves so repeated coordinates each get a place.
+        PriorityQueue<int[]> queue = new PriorityQueue<>(KClosestPointToOrigin::compareDistance);
+        Collections.addAll(queue, points);
+        int[][] result = new int[k][];
+        for (int i = 0; i < k; i++) {
+            result[i] = queue.remove();
         }
-
-        PriorityQueue<Map.Entry<List<Integer>,Integer>> queue = new PriorityQueue<>(Comparator.comparing(Map.Entry::getValue));
-
-        for(Map.Entry<List<Integer>,Integer> entry : map.entrySet()){
-            queue.offer(entry);
-        }
-
-        while (!queue.isEmpty()){
-            Map.Entry<List<Integer>,Integer> temp = queue.poll();
-            if(k-- > 0)
-                r[k] = temp.getKey().stream().mapToInt(i->i).toArray();
-            if(k == 0)break;
-        }
-
-        System.out.println(Arrays.toString(r));
+        System.out.println(Arrays.deepToString(result));
     }
 
     public int[][] kClosest(int[][] points, int K) {
-        int N = points.length;
-        int[] dists = new int[N];
-        for (int i = 0; i < N; ++i)
-            dists[i] = dist(points[i]);
-
-        Arrays.sort(dists);
-        int distK = dists[K-1];
-
-        int[][] ans = new int[K][2];
-        int t = 0;
-        for (int i = 0; i < N; ++i)
-            if (dist(points[i]) <= distK)
-                ans[t++] = points[i];
-        return ans;
+        // Take exactly K rows, even when several points share the cutoff distance.
+        int[][] sorted = points.clone();
+        Arrays.sort(sorted, KClosestPointToOrigin::compareDistance);
+        return Arrays.copyOf(sorted, K);
     }
 
+    private static int compareDistance(int[] a, int[] b) {
+        // Two MIN_VALUE coordinates give 2^63, one beyond the largest signed long.
+        return Long.compareUnsigned(squaredDistance(a), squaredDistance(b));
+    }
+
+    private static long squaredDistance(int[] point) {
+        long x = point[0];
+        long y = point[1];
+        return x * x + y * y;
+    }
+
+    /** Returns the squared distance, throwing if it does not fit in an int. */
     public int dist(int[] point) {
-        return point[0] * point[0] + point[1] * point[1];
+        return Math.toIntExact(squaredDistance(point));
     }
 }

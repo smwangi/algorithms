@@ -63,35 +63,28 @@ public class RemoveKDigits {
 
     static String removeKDigitsDeque(String num, int k){
 
-        int strLen = num.length();
         Deque<Character> characters = new ArrayDeque<>();
-
-        int i = 0;
-        for(int j = 0; j < k; j++){
-            if(i > strLen || !characters.isEmpty() && characters.peek() > num.charAt(i)){
-                characters.pop();
+        for (int i = 0; i < num.length(); i++) {
+            char digit = num.charAt(i);
+            // Replace a larger earlier digit first: 143 becomes 13, not 14.
+            while (k > 0 && !characters.isEmpty() && characters.peekLast() > digit) {
+                characters.removeLast();
+                k--;
             }
-            while (i < strLen -1 && num.charAt(i) <= num.charAt(i+1)){
-                characters.push(num.charAt(i));
-                i++;
-            }
-            i++;
+            characters.addLast(digit);
         }
-        while (i < num.length()) {
-            characters.push(num.charAt(i));
-            i++;
+        // A nondecreasing number is smallest when we remove from its end.
+        while (k > 0) {
+            characters.removeLast();
+            k--;
         }
         StringBuilder sb = new StringBuilder();
-        while (!characters.isEmpty()) {
-            sb.append(characters.pop());
+        for (char digit : characters) {
+            if (digit != '0' || sb.length() > 0) {
+                sb.append(digit);
+            }
         }
-        i = 0;
-        while (i < sb.length() - 1 && sb.charAt(i) == '0') {
-            i++;
-        }
-
-        return sb.substring(i);
-
+        return sb.length() == 0 ? "0" : sb.toString();
     }
 
 }
