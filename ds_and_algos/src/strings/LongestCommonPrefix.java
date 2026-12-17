@@ -43,7 +43,8 @@ public class LongestCommonPrefix {
             String s2 = commonPrefix(arr, mid + 1, high);
             return commonPrefixUtil(s1, s2);
         }
-        return null;
+        // An empty range has no letters in common.
+        return "";
     }
     // A Utility Function to find the common prefix between
     // strings- str1 and str2
@@ -73,6 +74,9 @@ public class LongestCommonPrefix {
         return x.substring(0, i);
     }
     static String findLCPStr(List<String> words) {
+        if (words.isEmpty()) {
+            return "";
+        }
         String prefix = words.get(0);
         for (String word : words) {
             prefix = LCPStr(prefix, word);
@@ -129,6 +133,10 @@ public class LongestCommonPrefix {
     }
     
     int findLengthOfLCIS2(int[] nums) {
+        // Only a nonempty array starts with a run of length one.
+        if (nums.length == 0) {
+            return 0;
+        }
         int count = 1;
         int max = 1;
         for(int i = 1; i < nums.length; i++){
@@ -160,6 +168,9 @@ public class LongestCommonPrefix {
     // Function to find the longest common prefix (LCP) between a given set of strings
     public static String findLCP(List<String> words)
     {
+        if (words.isEmpty()) {
+            return "";
+        }
         String prefix = words.get(0);
         for (String s: words) {
             prefix = LCP(prefix, s);

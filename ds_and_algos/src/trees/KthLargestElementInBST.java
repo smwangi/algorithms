@@ -35,12 +35,22 @@ public class KthLargestElementInBST {
         kth.secondLargestUtil(binarySearchTree.root);
     }
     void secondLargestUtil(Node node){
+        // Each query starts a new reverse-inorder traversal.
+        count = 0;
+        visit(node);
+    }
+
+    private void visit(Node node) {
         //Bases avoid unnecessary recursive calls
-        if(node == null || count >= 2)
+        if (node == null) {
             return;
+        }
 
         //Follow reverse inorder traversal so that the largest element is visited first
-        this.secondLargestUtil(node.right);
+        visit(node.right);
+        if (count == 2) {
+            return;
+        }
 
         //increment count of visited node
         count++;
@@ -50,7 +60,7 @@ public class KthLargestElementInBST {
             return;
         }
         //Recur for the left tree
-        this.secondLargestUtil(node.left);
+        visit(node.left);
     }
     class Node{
         int value;

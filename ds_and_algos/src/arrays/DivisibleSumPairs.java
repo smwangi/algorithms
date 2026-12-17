@@ -14,8 +14,10 @@ public class DivisibleSumPairs {
         for(int i = 0; i < n;i++){
             for (int j = i+1; j< n;j++){
 
-                if(i < j && (ar[i]+ar[j]) % k == 0)
+                // Take the remainder of the actual sum, not a wrapped int.
+                if (((long) ar[i] + ar[j]) % k == 0) {
                     counter++;
+                }
             }
         }
         return counter;

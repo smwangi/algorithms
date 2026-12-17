@@ -42,8 +42,9 @@ public class LongestConsecutive {
         Map<Integer, Integer> map = new HashMap<>();
         for (int n : nums) {
             if (map.containsKey(n)) continue; // duplicates
-            int left = map.getOrDefault(n - 1, 0);
-            int right = map.getOrDefault(n + 1, 0);
+            // Integer wraparound must not join MAX_VALUE and MIN_VALUE into one run.
+            int left = n == Integer.MIN_VALUE ? 0 : map.getOrDefault(n - 1, 0);
+            int right = n == Integer.MAX_VALUE ? 0 : map.getOrDefault(n + 1, 0);
             int sum = left + right + 1;
             map.put(n, sum);
             // Keep track of the max length
@@ -65,9 +66,9 @@ public class LongestConsecutive {
         int maxLen = 0;
         for (int e : set) {
             // `e` is a candidate for starting a sequence only if `e - 1` doesn't exist in the set
-            if (!set.contains(e - 1)) {
+            if (e == Integer.MIN_VALUE || !set.contains(e - 1)) {
                 int len = 1;
-                while (set.contains(e + len)) {
+                while ((long) e + len <= Integer.MAX_VALUE && set.contains(e + len)) {
                     len++;
                 }
                 maxLen = Math.max(maxLen, len);

@@ -42,8 +42,8 @@ public class SmallestSubArrLen {
     }
     public static int findSmallestSubarrayLen(int[] A, int k)
     {
-        // stores the current window sum
-        int windowSum = 0;
+        // The window can exceed Integer.MAX_VALUE even when its length fits in an int.
+        long windowSum = 0;
         
         // stores the result
         int len = Integer.MAX_VALUE;

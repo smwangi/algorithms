@@ -136,24 +136,20 @@ public class LinkedLists {
      * @return
      */
     static boolean isPalindrome(Node head) {
-        Node slow = head;
-        Node fast = head;
-    
-        // find middle
-        while (fast != null && fast.next != null) {
-            fast = fast.next.next; // two nodes at a time
-            slow = slow.next;
-        }
-        slow = reversed(slow);
-        fast = head;
-        
-        
-        while (slow != null) {
-            if (slow.data != fast.data) {
+        // On odd lengths the middle digit simply compares with itself.
+        Node second = reversed(middleElement(head));
+        boolean matches = samePrefix(second, head);
+        reversed(second);
+        return matches;
+    }
+
+    private static boolean samePrefix(Node shorter, Node longer) {
+        while (shorter != null) {
+            if (shorter.data != longer.data) {
                 return false;
             }
-            slow = slow.next;
-            fast = fast.next;
+            shorter = shorter.next;
+            longer = longer.next;
         }
         return true;
     }
@@ -188,29 +184,26 @@ public class LinkedLists {
     }
     
     static boolean isPalindrome2(Node head) {
-        if (head == null || head.next == null) return true;
+        if (head == null || head.next == null) {
+            return true;
+        }
         
         Node newHead = null;
         Node fast = head;
         
-        while (fast != null) {
-            if (fast.next == null) {
-                head = head.next;
-            } else {
-                fast = fast.next.next;
-            }
+        // Reverse one node for every two visited by fast.
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
             Node next = head.next;
             head.next = newHead;
             newHead = head;
             head = next;
         }
-        while (newHead != null) {
-            if (newHead.data != head.data) return false;
-            newHead = newHead.next;
-            head = head.next;
-        }
-        
-        return true;
+        // Skip the unpaired middle only for comparison, not when reconnecting.
+        boolean matches = samePrefix(newHead, fast == null ? head : head.next);
+        reversed(newHead);
+        newHead.next = head;
+        return matches;
     }
     /**
      * Write a function to delete a node in a singly-linked list. You will not be given access to the head of the list,
@@ -298,15 +291,18 @@ public class LinkedLists {
      * @return
      */
     static Node removeElementsIterative(Node node, int val) {
-        while (node != null)
-            head = head.next;
-        
-        Node current = head;
+        // Skip the matching prefix first: it has no predecessor to update.
+        while (node != null && node.data == val) {
+            node = node.next;
+        }
+
+        Node current = node;
         while (current != null && current.next != null) {
-            if(current.next.data == val)
+            if (current.next.data == val) {
                 current.next = current.next.next;
-            else
+            } else {
                 current = current.next;
+            }
         }
         return node;
     }
@@ -384,19 +380,17 @@ public class LinkedLists {
         //Traverse the list and delete every k-th node
         int count = 0;
         while (ptr != null) {
-            //Increment Node count
-            // check if count is equal to k
-            // if yes, then delete current node
+            // Count the current node before testing; prev is the last retained node.
+            count++;
             if (k == count) {
                 //put the next of current Node in the next of previous node
                 prev.next = ptr.next;
                 //set count  = 0 to reach further k-th node
                 count = 0;
-            }
-            //update prev if count is not 0
-            if (count != 0 )
+            } else {
                 prev = ptr;
-            ptr = prev.next;
+            }
+            ptr = ptr.next;
         }
         
         return head;
@@ -589,27 +583,27 @@ public class LinkedLists {
             return slow;
         }
         
-        // Function to insert a node at the beginning of the Singly Linked List
+        // The example builds a descending list by pushing increasing keys at the head.
         static Node binarySearch(Node head, int value) {
             Node start = head;
             Node last = null;
-            do {
-                // Find Middle
+            Node first = head;
+            while (first != null && first.next != null && first.data == first.next.data) {
+                first = first.next;
+            }
+            boolean descending = first != null && first.next != null && first.data > first.next.data;
+            // Only nodes in [start, last) can still match.
+            while (start != last) {
                 Node mid = middleNode(start, last);
-                // If middle is Empty
-                if (mid == null)
-                    return null;
-                // If value is present at middle
-                if (mid.data == value)
+                if (mid.data == value) {
                     return mid;
-                // If value is less than mid
-                else if (mid.data > value) {
-                    start = mid.next;
                 }
-                // if the value is more than mid
-                else
+                if (descending ? mid.data > value : mid.data < value) {
+                    start = mid.next;
+                } else {
                     last = mid;
-            } while (last == null || last != start);
+                }
+            }
             // value not present
             return null;
         }
@@ -631,13 +625,7 @@ public class LinkedLists {
      */
     static class DeletePrimeNode {
         static Node push(Node head, int data) {
-            // allocate node
-            Node new_node = new Node(data);
-            // link the old list off the new node
-            new_node = head;
-            // move the head to point to the new node
-            head = new_node;
-            return head;
+            return BinarySearch.push(head, data);
         }
     }
     static boolean isPrime(int n) {
@@ -649,29 +637,32 @@ public class LinkedLists {
         // This is checked so that we can skip middle five numbers in below loop
         if (n % 2 == 0 || n % 3 == 0)
             return false;
-        for (int i = 5; i * i <= n; i = i + 6)
-            if (n % i == 0 || n % (i + 2) == 0)
+        // Widen before multiplying: 46341 squared exceeds Integer.MAX_VALUE.
+        for (int i = 5; (long) i * i <= n; i += 6) {
+            if (n % i == 0 || n % (i + 2) == 0) {
                 return false;
+            }
+        }
         return true;
     }
     // function to delete a node in a singly Linked List.
     // head_ref -. pointer to head node pointer.
     // del -. pointer to node to be deleted
     static Node deleteNode(Node head, Node del) {
-        // Base case
+        if (head == null || del == null) {
+            return head;
+        }
+        // The head has no predecessor, so return its successor immediately.
+        if (head == del) {
+            return head.next;
+        }
         Node temp = head;
-        if (head == null || del == null)
-            return null;
-        // if node to be deleted is head node
-        if (head == del)
-            head = del.next;
-        // traverse list till not found
-        // delete node
-        while (temp.next != del) {
+        while (temp.next != null && temp.next != del) {
             temp = temp.next;
         }
-        // copy address of node
-        temp.next = del.next;
+        if (temp.next == del) {
+            temp.next = del.next;
+        }
         return head;
     }
     // function to delete all prime nodes
@@ -682,8 +673,9 @@ public class LinkedLists {
         while (ptr != null) {
             next = ptr.next;
             // if true, delete node 'ptr'
-            if (isPrime(ptr.data))
-                deleteNode(head, ptr);
+            if (isPrime(ptr.data)) {
+                head = deleteNode(head, ptr);
+            }
             ptr = next;
         }
         return head;

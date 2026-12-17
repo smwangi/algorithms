@@ -8,23 +8,17 @@ public class ReverseInteger {
 		System.out.println(reverse(-2147483412));
 	}
 	
-	public static int reverse(int x) {
-		int reversed = 0;
-		
-		  boolean isNegative = x < 0 ? true:false;
-	        
-	       
-	        System.out.println(x);
-	        System.out.println(Integer.MAX_VALUE);
-	        if(Integer.MIN_VALUE < x && x < Integer.MAX_VALUE/2 ) {
-	        	while(x != 0) {
-	    			reversed = reversed * 10 + x % 10;//last digit
-	    			x = x/=10;
-	    		}
-	        }
-	        if(isNegative){
-	        }
-		
-		 return reversed;//isNegative == true ? reversed * -1:reversed;
-	}
+    /** Reverse signed decimal digits, returning zero if the result cannot fit in an int. */
+    public static int reverse(int x) {
+        long reversed = 0;
+        while (x != 0) {
+            // Java's remainder keeps the sign, so -123 contributes -3, -2, then -1.
+            reversed = reversed * 10 + x % 10;
+            x /= 10;
+        }
+        if (reversed < Integer.MIN_VALUE || reversed > Integer.MAX_VALUE) {
+            return 0;
+        }
+        return (int) reversed;
+    }
 }

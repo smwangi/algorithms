@@ -88,7 +88,9 @@ public class CheapestFlightSolver {
 
      // Prime the Queue with our base starting state
      // Notice we pass (k+1) as stopsRemaining: k stops allow k+1 flights. Taking a flight decrements the counter
-     minHeap.offer(new PathState(0, src, stops + 1));
+     // With non-negative fares, removing a cycle never costs more.
+     int maxFlights = (int) Math.min((long) stops + 1, cities - 1);
+     minHeap.offer(new PathState(0, src, maxFlights));
 
      // Step 4 Constrained Dijkstra Traversal Loop
      while (!minHeap.isEmpty()) {
@@ -114,7 +116,10 @@ public class CheapestFlightSolver {
 
          // Explore flights originating from the current city
          for (Flight flight : adjacencyList.get(current.city)) {
-            minHeap.offer(new PathState(current.currentCost + flight.price, flight.targetCity, current.stopsRemaining - 1));
+            // A fare outside the int range cannot become cheaper with more flights.
+            if (flight.price <= Integer.MAX_VALUE - current.currentCost) {
+                minHeap.offer(new PathState(current.currentCost + flight.price, flight.targetCity, current.stopsRemaining - 1));
+            }
          }
      }
 

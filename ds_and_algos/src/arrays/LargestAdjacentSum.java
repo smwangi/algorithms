@@ -12,12 +12,12 @@ public class  LargestAdjacentSum {
         adjacentSum(arr);
     }
     private static int adjacentSum(int[]arr){
-        int sum = Integer.MIN_VALUE;
+        // A very negative pair must not wrap into a positive candidate.
+        long sum = Integer.MIN_VALUE;
         for (int i = 0 ; i<arr.length-1;i++){
-            if(arr[i] + arr[i+1] > sum)
-                sum = (arr[i]+arr[i+1]);
+            sum = Math.max(sum, (long) arr[i] + arr[i + 1]);
         }
         System.out.println(sum);
-        return sum;
+        return (int) sum;
     }
 }

@@ -36,36 +36,14 @@ public class BinaryTreeDiameter {
         return 1 + Math.max(lh, rh);
     }
 
+    /** Legacy name: returns height in nodes, not diameter in edges. An empty tree has height zero. */
     public int inorder(TreeNode root) {
-        heightOfBinaryTree(root);
-        return -1;
+        return heightOfBinaryTree(root);
     }
 
+    /** Returns the subtree height in nodes. The old path counters do not affect subtree height. */
     public int height(TreeNode node, int l, int r) {
-        if (node == null) return 0;
-
-        height(node.left, l+1, r);
-        height(node.right, l, r+1);
-
-        int diameter = l + r;
-        System.out.println("Node Val= "+node.val+" LH= "+l+" RH= "+r+ " Diameter= "+diameter);
-        System.out.println();
-
-        return diameter;
-    }
-
-    private int inorderHelper(TreeNode root) {
-
-        if (root == null) return 0;
-
-        int lh = inorderHelper(root.left);
-
-        int rh = inorderHelper(root.right);
-
-        int height = 1 + Math.max(lh, rh);
-        System.out.println("Node Val= "+root.val+" LH= "+lh+" RH= "+rh+ " Height= "+height);
-        System.out.println();
-        return height;
+        return heightOfBinaryTree(node);
     }
 
 }

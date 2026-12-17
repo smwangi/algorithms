@@ -34,12 +34,16 @@ public class LongestSubStrKDistinctChars {
         System.out.print(findLongestSubstring(str, k));
     }
     static String findLongestSubstring(String str, int k) {
+        // No inclusive end index exists for an empty window.
+        if (str.isEmpty() || k <= 0) {
+            return "";
+        }
         //stores the longest substring boundaries
         int end = 0, begin = 0;
         //set to store distinct characters in a window
         Set<Character> window  = new HashSet<>();
         //  Count array `freq` stores the frequency of characters present in the current window. We can also use a map instead of a count array.
-        int[] freq = new int[CHAR_RANGE];
+        int[] freq = new int[Character.MAX_VALUE + 1];
         //[low...high] maintains the sliding window boundaries
         for (int low = 0,  high = 0; high < str.length(); high++) {
             window.add(str.charAt(high));

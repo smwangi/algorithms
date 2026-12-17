@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class FileSystem {
     public enum FileType {
@@ -69,14 +70,12 @@ public class FileSystem {
 
         static int getSize(int entityId) {
             int size = 0;
-            Entity ent = fSystem.fileSystem()
-                    .values()
-                    .stream()
-                    .filter(e -> e.entityId == entityId)
-                    .findFirst()
-                    .orElse(null);
+            Entity ent = fSystem.fileSystem().get(entityId);
+            if (ent == null) {
+                throw new NoSuchElementException("Unknown entity: " + entityId);
+            }
 
-            if (ent != null && ent.fileType == FileType.Directory) {
+            if (ent.fileType == FileType.Directory) {
                 if (ent.getChildren() != null) {
                     System.out.println(ent.getChildren());
                     size = ent.getChildren().stream().mapToInt(x -> getSize(x.intValue())).sum();
@@ -87,12 +86,11 @@ public class FileSystem {
             return size;
         }
 
-        private static long diskUsage(Map<Integer, Entity> fs) {
-            long total = fs.size();
-            for (Map.Entry<Integer, Entity> f : fs.entrySet()) {
-                Entity e = f.getValue();
-                if (e.fileType == FileType.Directory) {
-                } else {
+        static long diskUsage(Map<Integer, Entity> fs) {
+            // Count file bytes, not map entries: three files of 200, 100 and 300 total 600.
+            long total = 0;
+            for (Entity e : fs.values()) {
+                if (e.fileType == FileType.File) {
                     total += e.size;
                 }
             }

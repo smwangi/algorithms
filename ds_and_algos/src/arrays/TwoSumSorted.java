@@ -30,9 +30,9 @@ public class TwoSumSorted {
 
         for(int i = 0; i< arr.length;i++){
             for (int j = i+1;j<arr.length;j++){
-                if(arr[i]+arr[j] == target){
-                    result[0] = ++i;
-                    result[1] = ++j;
+                if ((long) arr[i] + arr[j] == target) {
+                    // Convert the matching positions to one-based indices only in the result.
+                    return new int[]{i + 1, j + 1};
                 }
             }
         }

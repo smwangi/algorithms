@@ -30,9 +30,9 @@ package strings;
  * Program that receives a Text (string) and Shift value( integer) and returns the encrypted text
  *
  * ABC, 3 -> DEF
- * ABD, -3  -> XYZ
+ * ABC, -3  -> XYZ
  * A, -1 -> Z
- * A, 52, -> Z
+ * A, 52, -> A
  *
  * @ -> 64
  * 'A' - 65
@@ -54,14 +54,18 @@ public class CeaserCipher {
     }
     //Best Solution
     static StringBuilder encrypt(String text, int s) {
+        // Normalize before adding, so a shift of -1 moves 'A' to 'Z'.
+        s = Math.floorMod(s, 26);
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < text.length(); i++) {
-            if (Character.isUpperCase(text.charAt(i))) {
+            if (text.charAt(i) >= 'A' && text.charAt(i) <= 'Z') {
                 char ch = (char) (((int)text.charAt(i) + s - 65 ) % 26 + 65);
                 sb.append(ch);
-            } else {
+            } else if (text.charAt(i) >= 'a' && text.charAt(i) <= 'z') {
                 char ch = (char) (((int)text.charAt(i) + s - 97) % 26 + 97);
                 sb.append(ch);
+            } else {
+                sb.append(text.charAt(i));
             }
         }
         return sb;

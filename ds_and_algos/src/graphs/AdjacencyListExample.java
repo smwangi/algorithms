@@ -3,10 +3,13 @@ package graphs;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
+import java.util.function.IntPredicate;
 
 public class AdjacencyListExample {
     public static void main(String[] args) {
@@ -31,9 +34,10 @@ public class AdjacencyListExample {
         }
 
         void bfs(int startNode) {
-            boolean[] visited = new boolean[adjList.size()];
+            // Labels like 10 and 20 are valid map keys, not indices in a two-element array.
+            Set<Integer> visited = new HashSet<>();
             Queue<Integer> queue = new LinkedList<>();
-            visited[startNode] = true;
+            visited.add(startNode);
             queue.add(startNode);
 
             System.out.println("BFS Traversal:");
@@ -41,8 +45,7 @@ public class AdjacencyListExample {
                 int currentNode = queue.poll();
                 System.out.print(currentNode + " ");
                 for (int neighbour : adjList.getOrDefault(currentNode, Collections.emptyList()))    {
-                    if (!visited[neighbour])    {
-                        visited[neighbour] = true;
+                    if (visited.add(neighbour)) {
                         queue.add(neighbour);
                     }
                 }
@@ -51,20 +54,28 @@ public class AdjacencyListExample {
         }
 
         void dfsRecursive(int v, boolean[] visited)  {
-            visited[v] = true;
+            dfsRecursive(v, node -> {
+                boolean firstVisit = !visited[node];
+                visited[node] = true;
+                return firstVisit;
+            });
+        }
+
+        private void dfsRecursive(int v, IntPredicate markIfNew) {
+            if (!markIfNew.test(v)) {
+                return;
+            }
             System.out.print(v + " ");
 
             for (int neighbour : adjList.getOrDefault(v, Collections.emptyList()))    {
-                if (!visited[neighbour])    {
-                    dfsRecursive(neighbour, visited);
-                }
+                dfsRecursive(neighbour, markIfNew);
             }
         }
 
         void dfs(int startNode) {
-            boolean[] visited = new boolean[adjList.size()];
+            Set<Integer> visited = new HashSet<>();
             System.out.println("DFS Traversal:");
-            dfsRecursive(startNode, visited);
+            dfsRecursive(startNode, visited::add);
             System.out.println();
         }
     }

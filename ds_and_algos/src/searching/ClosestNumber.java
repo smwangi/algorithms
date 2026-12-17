@@ -66,9 +66,7 @@ public class ClosestNumber {
     // that val2 is greater than val1 and target lies
     // between these two.
     public static int getClosest(int val1, int val2, int target) {
-        if (target - val1 >= val2 - target)
-            return val2;
-        else
-            return val1;
+        // The distance between two ints can exceed Integer.MAX_VALUE.
+        return (long) target - val1 >= (long) val2 - target ? val2 : val1;
     }
 }

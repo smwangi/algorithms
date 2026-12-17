@@ -1,6 +1,7 @@
 package strings;
 
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -48,21 +49,18 @@ public class LongestNonRepeatingCharStr {
         int n = s.length();
         // Result
         int result = 0;
+        // A BitSet grows to fit characters beyond the first 256 values.
+        BitSet visited = new BitSet();
         for (int i = 0; i < n; i++) {
-            // Note the default values in visited are false
-            boolean[] visited = new boolean[256];
+            visited.clear();
             for (int j = i; j < n; j++) {
                 // if the current character is visited, break the loop
-                if (visited[s.charAt(j)] == true)
+                if (visited.get(s.charAt(j))) {
                     break;
-                //Else update the result if this window is larger, and mark current character as visited.
-                else {
-                    result = Math.max(result, j - i + 1);
-                    visited[s.charAt(j)] = true;
                 }
+                result = Math.max(result, j - i + 1);
+                visited.set(s.charAt(j));
             }
-            // Remove the first character of the previous window
-            visited[s.charAt(i)] = false;
         }
         return result;
     }
@@ -80,7 +78,7 @@ public class LongestNonRepeatingCharStr {
         int n = s.length();
         int result = 0;
         // last index of all characters is initialized as -1;
-        int[] lastIndex = new int[256];
+        int[] lastIndex = new int[Character.MAX_VALUE + 1];
         Arrays.fill(lastIndex, -1);
         // initialize start of current window
         int i = 0;
@@ -144,7 +142,8 @@ public class LongestNonRepeatingCharStr {
         for (int start = 0, end = 0; end < s.length(); end++) {
             char currChar = s.charAt(end);
             if (visited.containsKey(currChar)) {
-                start = Math.max(visited.get(s.charAt(end)), start);
+                // Exclude the previous copy, but never move the window backwards.
+                start = Math.max(visited.get(currChar) + 1, start);
             }
             if (output.length() < end - start + 1) {
                 output = s.substring(start, end + 1);

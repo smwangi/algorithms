@@ -3,7 +3,6 @@ package arrays;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Stack;
 
 /**
@@ -95,51 +94,29 @@ public class MergeOverlappingIntervals {
             }
         }
 
-        // Print the contents of stack
-        while (!stack.isEmpty()) {
-            Interval t = stack.pop();
+        // Iterating from the bottom keeps intervals in increasing start order.
+        for (Interval t : stack) {
             System.out.println("[" + t.start + ", " + t.end + "]");
         }
 
     }
 
     static int[][] merge(int[][] intervals)    {
-        Stack<int[][]> stack = new Stack<>();
         Arrays.sort(intervals, Comparator.comparingInt(a -> a[0]));
-        int s = intervals[0][0];
-        int e = intervals[0][1];
-        stack.push(new int[][]{ {s}, {e}});
-
-
-        List<int[]> result = new Stack<>();
-        result.add(intervals[0]);
-
-        Stack<int[]> ss = new Stack<>();
-        ss.push(intervals[0]);
-
-        for (int i = 1; i < intervals.length; i++) {
-            int[] topInterval = ss.peek();
-            if (topInterval[1] < intervals[i][0]) {
-                ss.push(intervals[i]);
-            } else if (topInterval[1] < intervals[i][1]) {
-                topInterval[1] = intervals[i][1];
-                ss.pop();
-                ss.push(topInterval);
+        Stack<int[]> merged = new Stack<>();
+        for (int[] interval : intervals) {
+            // Only the last merged interval can still overlap the next start.
+            if (merged.isEmpty() || merged.peek()[1] < interval[0]) {
+                merged.push(interval);
+            } else {
+                int[] last = merged.peek();
+                last[1] = Math.max(last[1], interval[1]);
             }
         }
-        int[][] res = new int[ss.size()][2];
-        for (int i = 0; i < ss.size(); i++) {
-            int[] t = ss.pop();
-            res[i][0] = t[0];
-            res[i][1] = t[1];
-            System.out.println("[" + t[0] + ", " + t[1] + "]");
+        for (int[] interval : merged) {
+            System.out.println(Arrays.toString(interval));
         }
-        while (!ss.isEmpty()) {
-            int[] t = ss.pop();
-            System.out.println("[" + t[0] + ", " + t[1] + "]");
-        }
-        Arrays.asList(ss);
-        return new int[4][];
+        return merged.toArray(new int[merged.size()][]);
     }
 
     /**

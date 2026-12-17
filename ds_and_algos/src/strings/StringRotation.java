@@ -42,22 +42,16 @@ public class StringRotation {
         if (s1.length() != s2.length()) {
             return false;
         }
-        String concatenated = s1 + s2;
-        System.out.println(concatenated);
-        if (concatenated.indexOf(s2) != -1)
-            return true;
-        return false;
+        // Every rotation crosses the join between two copies of the same word.
+        return (s1 + s1).contains(s2);
     }
     /**
      * The logic of Solution 2:
      * Here are the steps to check if a given String s2 is the rotation of String s1 without using String concatenation.
      * Check if the length of both strings is the same or not, If not then they are not rotation. If yes, then proceed to the next step.
      * Check if both Strings are equal, if yes then s2 is a rotation of s1. If not, then move to the next step.
-     * Take the first string's first character and find the index in the second string. If not found, then it's not the rotation,
-     * but if found, proceed to the next step.
-     * Subtract the length of the rotated string with the index found to find the final position.
-     * Check if the first character of the rotated String is the same as the character at the final position of input String and the
-     * input.substring(finalPos) is equal to the rotated.substring(0, index) .
+     * Try each cut: if input is XY, rotated must be YX. Check both parts because
+     * the first character can occur more than once (e.g. "aab" and "aba").
      */
     public static boolean isRotated(String input, String rotated) {
         if (input == null || rotated == null) {
@@ -65,13 +59,15 @@ public class StringRotation {
         } else if (input.length() != rotated.length()) {
             return false;
         }
-        int index = rotated.indexOf(input.charAt(0));
-        if (index > - 1) {
-            if (input.equalsIgnoreCase(rotated))
+        if (input.equals(rotated)) {
+            return true;
+        }
+        for (int cut = 1; cut < input.length(); cut++) {
+            int suffixLength = input.length() - cut;
+            if (input.regionMatches(cut, rotated, 0, suffixLength)
+                    && input.regionMatches(0, rotated, suffixLength, cut)) {
                 return true;
-            
-            int finalPos = rotated.length() - index;
-            return rotated.charAt(0) == input.charAt(finalPos) && input.substring(finalPos).equals(rotated.substring(0, index));
+            }
         }
         return false;
     }

@@ -34,6 +34,8 @@ public class MaxSubsequenceChars {
         System.out.println(subsequenceChars.maxLength(Arrays.asList("un","iq","ue")));
     }
     public int maxLength(List<String> arr) {
+        // Only compare paths from this input, not the previous call's best path.
+        result = 0;
         if(arr == null || arr.size() == 0)return 0;
 
         dfs(arr,"",0);

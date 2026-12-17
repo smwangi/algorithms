@@ -3,6 +3,7 @@ package strings;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -63,20 +64,10 @@ public class StringBasedAlgorithms {
      */
 
     private static boolean isAnagram(String s,String p){
-        s = s.toLowerCase();
-        p = p.toLowerCase();
-        int[] counter = new int[26];
-        for(int i = 0; i< s.length(); i++) {
-            //ASCII values minus ASCII values
-            //Example a-a = 0 => index 0, b-a = 1;meaning index 1, c-a => index 2, then increment the frequency ++
-            counter[s.charAt(i) - 'a']++;
-            counter[p.charAt(i) - 'a']--;
-        }
-       for(int count : counter)
-        if(count != 0)
-            return false;
-
-        return true;
+        // Normalize before comparing lengths: "Dormitory" and "Dirty room!" match.
+        s = s.toLowerCase(Locale.ROOT).replaceAll("[\\p{P}\\s]", "");
+        p = p.toLowerCase(Locale.ROOT).replaceAll("[\\p{P}\\s]", "");
+        return Anagram.isAnagram4(s, p);
     }
 
     private static void reverseString(String s){
@@ -89,7 +80,7 @@ public class StringBasedAlgorithms {
 
     private static void permutation(int n,char[] s){
 
-        if(n == 1){
+        if (n <= 1) {
             System.out.println(s);
         }else {
             for (int i = 0; i < n - 1; i++) {

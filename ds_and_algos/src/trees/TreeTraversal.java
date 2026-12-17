@@ -44,7 +44,12 @@ public class TreeTraversal {
      * cases where inorder and preorder do not form a tree
      */
     static Node buildTree(int in[], int pre[], int inStart, int inEnd) {
+        // A new tree starts at the first preorder value; its subtrees share the cursor.
+        preIndex = 0;
+        return buildSubtree(in, pre, inStart, inEnd);
+    }
 
+    private static Node buildSubtree(int[] in, int[] pre, int inStart, int inEnd) {
         if (inStart > inEnd) {
             return null;
         }
@@ -68,8 +73,8 @@ public class TreeTraversal {
         /*
          * Using index in Inorder traversal, construct left and right subtress
          */
-        tNode.left = buildTree(in, pre, inStart, inIndex - 1);
-        tNode.right = buildTree(in, pre, inIndex+1, inEnd);
+        tNode.left = buildSubtree(in, pre, inStart, inIndex - 1);
+        tNode.right = buildSubtree(in, pre, inIndex + 1, inEnd);
 
         return tNode;
     }
@@ -86,9 +91,16 @@ public class TreeTraversal {
 
         /* first recur on the left child */
         index = checkPostorder(node.left, postOrder, index);
+        // A mismatch is a result, not a valid array index.
+        if (index == -1) {
+            return -1;
+        }
 
         /* now recur on the right child */
         index = checkPostorder(node.right, postOrder, index);
+        if (index == -1 || index >= postOrder.length) {
+            return -1;
+        }
 
         /*
          * Compare if data at current index in both Postorder traversals are same

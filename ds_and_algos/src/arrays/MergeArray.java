@@ -27,7 +27,8 @@ public class MergeArray {
     public void merge2(int[] nums1, int m, int[] nums2, int n) {
         int i = m - 1;
         int j = n - 1;
-        int ni = nums1.length - 1;
+        // Only the first m + n positions belong to the merge, even with spare capacity.
+        int ni = m + n - 1;
         while(i >= 0 || j >= 0){
             if(i < 0){
                 nums1[ni] = nums2[j];

@@ -42,7 +42,7 @@ public class TripletSumZero {
         for (int i = 0; i < n - 2; i++) {
             for (int j = i + 1; j < n - 1; j++) {
                 for (int k = j + 1; k < n; k++) {
-                    if (arr[i] + arr[j] + arr[k] == 0) {
+                    if ((long) arr[i] + arr[j] + arr[k] == 0) {
                         System.out.println(arr[i]+" "+arr[j]+" "+arr[k]);
                         found = true;
                     }
@@ -70,15 +70,14 @@ public class TripletSumZero {
         for (int i = 0; i < n - 1; i++) {
         
             // find all pairs with sum equals to "-arr[i]"
-            Set<Integer> set = new HashSet<>();
+            Set<Long> set = new HashSet<>();
             for (int j = i + 1; j < n; j++) {
-                int x = -(arr[i] + arr[j]);
+                long x = -(long) arr[i] - arr[j];
                 if (set.contains(x)) {
                     System.out.printf("%d %d %d\n", x, arr[i], arr[j]);
                     found = true;
-                } else {
-                    set.add(arr[j]);
                 }
+                set.add((long) arr[j]);
             }
         }
         if (found == false) {
@@ -114,13 +113,15 @@ public class TripletSumZero {
             int r = n - 1;
             int x = arr[i];
             while (l < r) {
-                if (x + arr[l] + arr[r] == 0) {
+                // The sign controls which pointer moves, so compute it without int overflow.
+                long sum = (long) x + arr[l] + arr[r];
+                if (sum == 0) {
                     //print elements if it's sum is zero
                     System.out.print(x+" "+arr[l]+" "+arr[r]+"\n");
                     l++;
                     r--;
                     found = true;
-                } else if (x + arr[l] + arr[r] < 0) {
+                } else if (sum < 0) {
                     l++;
                 } else {
                     r--;

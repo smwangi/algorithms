@@ -14,18 +14,16 @@ public class FindAnagrams {
     static List<Integer> findAnagrams(String s, String p){
 
         List<Integer> result = new ArrayList<>();
-        if(s.length() == 0 || s.length() < p.length()  || s == null)
+        if (s == null || p == null || p.isEmpty() || s.length() < p.length()) {
             return result;
+        }
 
         int[] sLen = new int[26];
         int[] pLen = new int[26];
-        //Store the number of frequency of character in string p
-        //All Starting from 0
-        for(char c : p.toCharArray()) {
-            //ASCII values minus ASCII values
-            //Example a-a = 0 => index 0, b-a = 1;meaning index 1, c-a => index 2, then increment the frequency ++
-            sLen[c - 'a']++;
-            pLen[c - 'a']++;
+        // Compare the first window of s with p, not p with itself.
+        for (int i = 0; i < p.length(); i++) {
+            sLen[s.charAt(i) - 'a']++;
+            pLen[p.charAt(i) - 'a']++;
         }
 
         int m = p.length();

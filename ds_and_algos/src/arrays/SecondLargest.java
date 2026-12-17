@@ -45,8 +45,9 @@ public class SecondLargest {
     }
     static int[] findLargest(int beg, int end, int[] arr, int n) {
         if (beg == end) {
-            // initialize an empty list
-            int[] compared = new int[n];
+            // Reserve two header slots plus one opponent per tournament round.
+            int rounds = Integer.SIZE - Integer.numberOfLeadingZeros(n - 1);
+            int[] compared = new int[rounds + 2];
             compared[0] = 1;
             compared[1] = arr[beg];
             return compared;
@@ -55,8 +56,9 @@ public class SecondLargest {
         // Divide the array into two equal
         // length subarrays and recursively
         // find the largest among the two
-        int[] compared1 = findLargest(beg, (beg+end) / 2, arr, n);
-        int[] compared2 = findLargest((beg+end) / 2 + 1, end, arr, n);
+        int middle = beg + (end - beg) / 2;
+        int[] compared1 = findLargest(beg, middle, arr, n);
+        int[] compared2 = findLargest(middle + 1, end, arr, n);
         if (compared1[1] > compared2[1]) {
             int k = compared1[0] + 1;
             // Store length of compared[] in the first index
@@ -78,11 +80,16 @@ public class SecondLargest {
     // Function to print the second largest
     // element in the array arr[]
     static void findSecondLargest(int end, int[] arr) {
+        if (end < 2) {
+            return;
+        }
         // Find the largest in arr[]
         int[] compared1 = findLargest(0, end - 1, arr, end);
-        // Find the second largest element in arr[]
-        int[] compared2 = findLargest(2, compared1[0] + 2, compared1, compared1[0]);
-        // Print the second largest element
-        System.out.print(compared2[1]);
+        // Only values that lost directly to the winner (slots 2 through compared1[0]) qualify.
+        int second = compared1[2];
+        for (int i = 3; i <= compared1[0]; i++) {
+            second = Math.max(second, compared1[i]);
+        }
+        System.out.print(second);
     }
 }

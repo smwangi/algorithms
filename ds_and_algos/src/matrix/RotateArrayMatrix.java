@@ -44,7 +44,7 @@ public class RotateArrayMatrix {
     public static void main(String[] args) {
         RotateArrayMatrix arrayMatrix = new RotateArrayMatrix();
         int[][] matrix = {{1, 2, 3},{4, 5, 6},{7, 8, 9}};
-         System.out.println(Arrays.toString( arrayMatrix.rotateImage(matrix)));
+        System.out.println(Arrays.deepToString(arrayMatrix.rotateImage(matrix)));
     }
 
     /**
@@ -82,32 +82,17 @@ public class RotateArrayMatrix {
      * @return
      */
     int[][] rotateImage(int[][] a) {
-        /*int N = 4;//a.length;
-
-        for (int i = 0; i < N / 2; i++)
-        {
-            for (int j = i; j < N - i - 1; j++)
-            {
-
-                // Swap elements of each cycle
-                // in clockwise direction
+        int n = a.length;
+        for (int i = 0; i < n / 2; i++) {
+            for (int j = i; j < n - i - 1; j++) {
+                // Save the top cell, then move left -> top, bottom -> left, right -> bottom.
                 int temp = a[i][j];
-                a[i][j] = a[N - 1 - j][i];
-                a[N - 1 - j][i] = a[N - 1 - i][N - 1 - j];
-                a[N - 1 - i][N - 1 - j] = a[j][N - 1 - i];
-                a[j][N - 1 - i] = temp;
+                a[i][j] = a[n - 1 - j][i];
+                a[n - 1 - j][i] = a[n - 1 - i][n - 1 - j];
+                a[n - 1 - i][n - 1 - j] = a[j][n - 1 - i];
+                a[j][n - 1 - i] = temp;
             }
         }
-        return a;*/
-        int rowNum = a.length;
-        int colNum = a[0].length;
-
-        int[][] temp = new int[rowNum][colNum];
-        for (int i = 0; i < rowNum; i++) {
-            for (int j = 0; j < colNum; j++) {
-                temp[i][j] = a[rowNum-j-1][i];
-            }
-        }
-        return temp;
+        return a;
     }
 }

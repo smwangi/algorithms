@@ -78,7 +78,8 @@ public class Permutations {
 
     private static void pickHead(List<Integer> remaining, List<Integer> current, List<List<Integer>> result) {
         if (remaining.isEmpty()) {
-            if (!current.isEmpty()) result.add(current);
+            // Even an empty input has one ordering: the empty list.
+            result.add(current);
             return;
         }
         for (int i = 0; i < remaining.size(); i++) {

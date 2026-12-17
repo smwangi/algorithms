@@ -43,18 +43,15 @@ public class KLargestElem {
      * @return
      */
     public static int findKthLargest(int[] nums, int k) {
-        PriorityQueue<Integer> queue = new PriorityQueue<>((a,b) -> b-a);
-
-        for (int num : nums)
+        // Natural ordering avoids subtraction overflow (e.g. MAX_VALUE - MIN_VALUE).
+        PriorityQueue<Integer> queue = new PriorityQueue<>();
+        for (int num : nums) {
             queue.offer(num);
-
-        while (k > 0){
-            if(k == 1)
-                return queue.poll();
-            queue.poll();
-            k--;
+            if (queue.size() > k) {
+                queue.poll();
+            }
         }
-         return -1;
+        return queue.element();
     }
 
     /**

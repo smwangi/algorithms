@@ -1,5 +1,6 @@
 package graphs;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -7,6 +8,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GraphPathTest {
 
@@ -25,5 +27,15 @@ class GraphPathTest {
     @MethodSource("scenarios")
     void findsPathBetweenNodes(int n, int[][] edges, int source, int destination, boolean expected) {
         assertEquals(expected, new GraphValidPath().validPath(n, edges, source, destination));
+    }
+
+    @Test
+    void followsALongChainWithoutRecursiveStackGrowth() {
+        int[][] edges = new int[30_000][2];
+        for (int i = 0; i < edges.length; i++) {
+            edges[i][0] = i;
+            edges[i][1] = i + 1;
+        }
+        assertTrue(new GraphValidPath().validPath(edges.length + 1, edges, 0, edges.length));
     }
 }

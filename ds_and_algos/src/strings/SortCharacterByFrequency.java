@@ -81,7 +81,9 @@ public class SortCharacterByFrequency {
         for (int i = 0; i < s.length(); i++) {
             map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0)+1);
         }
-        PriorityQueue<Map.Entry<Character, Integer>> priorityQueue = new PriorityQueue<>((a, b) -> a.getValue() - b.getValue());
+        // The queue removes its smallest element first, so reverse the count order.
+        PriorityQueue<Map.Entry<Character, Integer>> priorityQueue =
+                new PriorityQueue<>((a, b) -> Integer.compare(b.getValue(), a.getValue()));
         priorityQueue.addAll(map.entrySet());
         StringBuilder stringBuilder = new StringBuilder();
         while (!priorityQueue.isEmpty()) {

@@ -47,11 +47,13 @@ public class ReverseString {
 		System.out.println(sb.toString());
 	}
 	
-	static String reverseRecursively(String s) {
-		if(s.length() < 2) return s;
-		
-		return reverseRecursively(s.substring(1) + s.charAt(0));
-	}
+    static String reverseRecursively(String s) {
+        if (s.length() < 2) {
+            return s;
+        }
+        // Recurse on a shorter input, then move the first letter to the end.
+        return reverseRecursively(s.substring(1)) + s.charAt(0);
+    }
 	// Recursive function to reverse a given string
 	public static void reverse(char[] c, int l, int h)
 	{
@@ -77,18 +79,15 @@ public class ReverseString {
 	 * n is the length of the given text.
 	 */
 	static String reverse2(String s) {
-		int low = 0, high = 0;
+        int low = 0;
 		// create an empty stack
 		Stack<String> stack = new Stack<>();
 		for (int i = 0; i < s.length(); i++) {
 			// if space is found, we found a word
 			if (s.charAt(i) == ' ') {
-				// push each word in the stack
-				stack.push(s.substring(low, high + 1));
-				// reset `low` and `high` for the next word
-				low = high = i + 1;
-			} else {
-				high = i;
+                // Consecutive spaces delimit empty words; don't copy the space twice.
+                stack.push(s.substring(low, i));
+                low = i + 1;
 			}
 		}
 		// push the last word into the stacj

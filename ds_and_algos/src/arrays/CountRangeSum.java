@@ -18,16 +18,55 @@ public class CountRangeSum {
     public static void main(String[] args) {
         int[] nums = {-2,5,-1};
         int lower = -2, upper = 2;
-        countRangeSum(nums,lower,upper);
+        System.out.println(countRangeSum(nums, lower, upper));
     }
 
     public static int countRangeSum(int[] nums, int lower, int upper) {
 
-        for (int i = 0; i < nums.length; i++){
-            for (int j = i+1;j<nums.length;j++){
-                System.out.println(nums[i]+nums[j]+" i "+nums[i]+" j "+nums[j]);
+        if (lower > upper) {
+            return 0;
+        }
+        // prefix[j] - prefix[i] is the sum from i through j - 1, including i = 0.
+        long[] prefix = new long[nums.length + 1];
+        for (int i = 0; i < nums.length; i++) {
+            prefix[i + 1] = prefix[i] + nums[i];
+        }
+        // Even a zero-filled array has n * (n + 1) / 2 matching ranges when zero is allowed.
+        return Math.toIntExact(countAndSort(prefix, new long[prefix.length], 0, prefix.length, lower, upper));
+    }
+
+    // Count pairs within each half before sorting it, then count pairs crossing the split.
+    private static long countAndSort(long[] prefix, long[] buffer, int start, int end, int lower, int upper) {
+        if (end - start < 2) {
+            return 0;
+        }
+        int mid = start + (end - start) / 2;
+        long count = countAndSort(prefix, buffer, start, mid, lower, upper)
+                + countAndSort(prefix, buffer, mid, end, lower, upper);
+
+        // Both halves are sorted, so both ends of the valid range only move right.
+        int first = mid;
+        int pastLast = mid;
+        for (int i = start; i < mid; i++) {
+            while (first < end && prefix[first] - prefix[i] < lower) {
+                first++;
+            }
+            while (pastLast < end && prefix[pastLast] - prefix[i] <= upper) {
+                pastLast++;
+            }
+            count += pastLast - first;
+        }
+
+        int left = start;
+        int right = mid;
+        for (int i = start; i < end; i++) {
+            if (right == end || (left < mid && prefix[left] <= prefix[right])) {
+                buffer[i] = prefix[left++];
+            } else {
+                buffer[i] = prefix[right++];
             }
         }
-        return 0;
+        System.arraycopy(buffer, start, prefix, start, end - start);
+        return count;
     }
 }

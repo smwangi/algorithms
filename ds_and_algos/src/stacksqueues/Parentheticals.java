@@ -32,19 +32,23 @@ public class Parentheticals {
     public static void main(String[] args) {
 
         String s = "Sometimes (when I nest them (my parentheticals) too much (like this (and this))) they get confusing.";
-        getClosingParenthesis(s);
+        System.out.println(getClosingParenthesis(s, 10));
     }
 
-    private static int getClosingParenthesis(String s){
-        int count = 0;
-
-        for(int i = 0; i < s.length(); i++){
-            if(s.charAt(i) == '(')
-                count++;
-            else if(s.charAt(i) == ')')
-                count --;
+    /** Returns the index matching the given '(' or -1 if it has no closing ')'. */
+    static int getClosingParenthesis(String s, int openingIndex) {
+        int nested = 0;
+        for (int i = openingIndex + 1; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                nested++;
+            } else if (s.charAt(i) == ')') {
+                // Only nested pairs must be closed before the one we started at.
+                if (nested == 0) {
+                    return i;
+                }
+                nested--;
+            }
         }
-        System.out.println(count);
-        return count;
+        return -1;
     }
 }

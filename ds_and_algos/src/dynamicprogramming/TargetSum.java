@@ -82,7 +82,10 @@ public class TargetSum {
     public static int findTargetSumWays(int[] arr, int k){
         int sum = 0;
         for(int num: arr)sum +=num;
-        if(k > sum || -k < - sum || (k+sum) %2 == 1)return 0;
+        // All minus signs give -sum, all plus signs give sum. Check before indexing.
+        if (k < -sum || k > sum || (k + sum) % 2 != 0) {
+            return 0;
+        }
         int[]dp = new int[(k+sum)/2+1];
         dp[0] = 1;
         for(int num: arr){
@@ -109,7 +112,9 @@ public class TargetSum {
     public static int findTargetSumWays2(int[] nums, int S) {
         int sum = 0;
         for (int num: nums) sum += num;
-        if (S > sum || -S < -sum) return 0;
+        if (S < -sum || S > sum) {
+            return 0;
+        }
 
         int[] dp = new int[2 * sum + 1];
         dp[sum] = 1;

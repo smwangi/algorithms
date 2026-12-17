@@ -38,13 +38,12 @@ public class SmallestSubStringOfAllCharacters {
             while(uniqueCounter == arr.length){
                 int tempLength = j - headIndex + 1;
                 if(tempLength == arr.length){
-                    //Return a substring of str from headIndex to tailIndex (inclusive)
-                    return str.substring(headIndex, j);
+                    // substring excludes its end index, but j is part of the window.
+                    return str.substring(headIndex, j + 1);
                 }
 
-                if(result == "" || tempLength < result.length()){
-                    //Return a substring of str from headIndex to tailIndex (inclusive)
-                    result = str.substring(headIndex,j);
+                if (result.isEmpty() || tempLength < result.length()) {
+                    result = str.substring(headIndex, j + 1);
                 }
                 char headChar = str.charAt(headIndex);
 

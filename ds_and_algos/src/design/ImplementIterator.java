@@ -1,6 +1,7 @@
 package design;
 
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Iterators are used in Collection framework in Java to retrieve elements one by one.
@@ -120,6 +121,10 @@ class ListIterator<T> implements Iterator<T> {
     }
     //return current data and update pointer
     public T next() {
+        // Iterator.next() must signal exhaustion even if the caller skipped hasNext().
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
         T data = current.getData();
         current = current.getNext();
         return data;

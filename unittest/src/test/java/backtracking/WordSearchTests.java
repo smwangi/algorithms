@@ -1,9 +1,12 @@
 package backtracking;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WordSearchTests {
 
@@ -24,5 +27,12 @@ class WordSearchTests {
     })
     void findsWordInGrid(String word, boolean expected) {
         assertEquals(expected, WordSearch.exists(board, word));
+    }
+
+    @Test
+    void hashIsALiteralCharacterNotAVisitedMarker() {
+        assertFalse(WordSearch.exists(new char[][]{{'A', 'B'}}, "AB#"));
+        assertTrue(WordSearch.exists(new char[][]{{'A', 'B', '#'}}, "AB#"));
+        assertFalse(WordSearch.exists(new char[0][], "A"));
     }
 }

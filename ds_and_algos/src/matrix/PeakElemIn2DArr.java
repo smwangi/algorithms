@@ -54,49 +54,30 @@ public class PeakElemIn2DArr {
         int rows = 4, columns = 4;
         System.out.println(findPeak(arr, rows, columns));
     }
-    static int findMax(int[][] arr, int rows, int mid, int max) {
-        int max_index = 0;
-        for (int i = 0; i < rows; i++) {
-            if (max < arr[i][mid]) {
-                //Saving global maximum and its index to check its neighbours
-                max = arr[i][mid];
-                max_index = i;
-            }
-        }
-        return max_index;
-    }
-    // function to change the value of [max]
-    static int Max(int[][] arr, int rows, int mid, int max) {
-        for (int i = 0; i < rows; i++) {
-            if (max < arr[i][mid]) {
-                // Saving global maximum and its index to check its neighbours
-                max = arr[i][mid];
-            }
-        }
-        return max;
-    }
-    // Function to find a peak element
-    static int findPeakRec(int[][] arr, int rows, int cols, int mid) {
-        // Evaluating max of mid columns
-        // Note max is passed by reference
-        int max = 0;
-        int max_index = findMax(arr, rows, mid, max);
-        max = Max(arr, rows, mid, max);
-        // If we are on the first or last column, max is a peak
-        if (mid == 0 || mid == cols - 1)
-            return max;
-        // If mid column maximum is also peak
-        if (max >= arr[max_index][mid - 1] && max >= arr[max_index][mid + 1])
-            return max;
-        // If max is less than its left
-        if (max < arr[max_index][mid - 1])
-            return findPeakRec(arr, rows,cols,(int) (mid - Math.ceil((double) mid / 2)));
-        // If max is less than its left
-        // If (max < arr[max_index][mid+1]
-        return findPeakRec(arr, rows, cols, (int) (mid + Math.ceil((double) mid / 2)));
-    }
-    // A wrapper over findPeakRec()
     static int findPeak(int[][] arr, int rows, int cols) {
-        return findPeakRec(arr, rows, cols, cols / 2);
+        if (rows < 1 || cols < 1) {
+            throw new IllegalArgumentException("A peak needs a nonempty matrix");
+        }
+        int left = 0;
+        int right = cols - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            int row = 0;
+            for (int i = 1; i < rows; i++) {
+                if (arr[i][mid] > arr[row][mid]) {
+                    row = i;
+                }
+            }
+            // The column maximum already beats both vertical neighbors. Follow a larger horizontal one.
+            int value = arr[row][mid];
+            if (mid > 0 && arr[row][mid - 1] > value) {
+                right = mid - 1;
+            } else if (mid + 1 < cols && arr[row][mid + 1] > value) {
+                left = mid + 1;
+            } else {
+                return value;
+            }
+        }
+        throw new IllegalStateException("Every nonempty matrix must have a peak");
     }
 }

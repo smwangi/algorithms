@@ -34,41 +34,36 @@ public class UnionAndIntersectionArrays {
 
     public static void main(String[] args) {
 
-        int[]arr1 = {4,9,5};//{1, 2, 4, 5, 6};
-        int[] arr2 = {9,4,9,8,4} ;//{2, 3, 5, 7};
+        int[] arr1 = {4, 5, 9};
+        int[] arr2 = {4, 4, 8, 9, 9};
         int m = arr1.length;
         int n = arr2.length;
 
-        System.out.println(Arrays.toString(intersectionUnion(arr1,arr2,m,n)));
+        intersectionUnion(arr1, arr2, m, n);
+        System.out.println();
         System.out.println(Arrays.toString(intersection(arr1,arr2)));
         System.out.println(Arrays.toString(intersection2(arr1,arr2)));
     }
 
     static int[] intersectionUnion(int[]arr1, int[] arr2,int m,int n){
-        int[] arr = new int[2];
+        int[] union = new int[m + n];
+        int size = 0;
         int i = 0;
         int j = 0;
-
-        while (i < m && j < n){
-
-            if(arr1[i] < arr2[j]){
-                System.out.print(arr1[i++]+" ");
-            }else  if(arr2[j] < arr1[i]){
-                System.out.print(arr2[j++]+" ");
-            }else{
-                System.out.print(arr2[j++]+" ");
-                i++;
+        while (i < m || j < n) {
+            int value;
+            if (j == n || (i < m && arr1[i] <= arr2[j])) {
+                value = arr1[i++];
+            } else {
+                value = arr2[j++];
             }
-
+            // Sorted inputs make all copies adjacent, including duplicates in one array.
+            if (size == 0 || union[size - 1] != value) {
+                union[size++] = value;
+                System.out.print(value + " ");
+            }
         }
-
-        while(i < m)
-            System.out.print(arr1[i++]+" ");
-        while(j < n)
-            System.out.print(arr2[j++]+" ");
-        arr[0] = i;
-        arr[1] = j;
-        return arr;
+        return Arrays.copyOf(union, size);
     }
 
 

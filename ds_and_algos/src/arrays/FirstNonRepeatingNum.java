@@ -45,5 +45,22 @@ package arrays;
  *     return "Hello, " + name;
  * }
  */
+import java.util.HashMap;
+import java.util.Map;
+import java.util.OptionalInt;
+
 public class FirstNonRepeatingNum {
+    /** Scan the input again, not the map: the first unique value depends on input order. */
+    static OptionalInt firstNonRepeating(int[] values) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (int value : values) {
+            counts.merge(value, 1, Integer::sum);
+        }
+        for (int value : values) {
+            if (counts.get(value) == 1) {
+                return OptionalInt.of(value);
+            }
+        }
+        return OptionalInt.empty();
+    }
 }

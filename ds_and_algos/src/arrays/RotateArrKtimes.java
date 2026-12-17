@@ -31,8 +31,12 @@ public class RotateArrKtimes {
         rightRotate(Array, N, K);
     }
     static void rightRotate(int[] arr, int n, int k) {
-        // If rotation is greater than size of array
-        k = k % n;
+        // Full turns leave the array unchanged; an empty array needs no rotation.
+        if (n == 0) {
+            System.out.println();
+            return;
+        }
+        k = Math.floorMod(k, n);
         for (int i = 0; i < n; i++) {
             if (i < k) {
                 // Printing the rightmost kth elements

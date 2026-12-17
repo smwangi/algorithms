@@ -51,12 +51,8 @@ public class SortArrByIncreasingFrequency {
         for(int num: nums){
             map.put(num,map.getOrDefault(num,0)+1);
         }
-        Comparator<Map.Entry<Integer,Integer>>valueComparator=new Comparator<Map.Entry<Integer, Integer>>() {
-            @Override
-            public int compare(Map.Entry<Integer, Integer> o1, Map.Entry<Integer, Integer> o2) {
-                return o1.getValue() == o2.getValue()?(o1.getKey() < o2.getKey() ? 1:-1):(o1.getValue() < o2.getValue()?-1:1);
-            }
-        };
+        Comparator<Map.Entry<Integer, Integer>> valueComparator = Map.Entry.<Integer, Integer>comparingByValue()
+                .thenComparing(Map.Entry.comparingByKey(Comparator.reverseOrder()));
         List<Map.Entry<Integer,Integer>>sortedList = new ArrayList<>(map.entrySet());
         Collections.sort(sortedList,valueComparator);
         int[]result = new int[nums.length];

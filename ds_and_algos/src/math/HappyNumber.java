@@ -53,8 +53,8 @@ public class HappyNumber {
         int slowRunner = n;
         int fastRunner = getNext(n);
         while (fastRunner != 1 && slowRunner != fastRunner) {
-            slowRunner = getNext(n);
-            fastRunner = getNext((getNext(n)));
+            slowRunner = getNext(slowRunner);
+            fastRunner = getNext(getNext(fastRunner));
         }
         return fastRunner == 1;
     }

@@ -44,11 +44,7 @@ public class MultiplyString {
             ans[i] %= 10;
         }
         
-        StringBuilder sb = new StringBuilder();
-        for (int i : ans) {
-            sb.append(i);
-        }
-        return sb.toString();
+        return formatProduct(ans);
     }
     
     public String multiply2(String num1, String num2) {
@@ -73,10 +69,19 @@ public class MultiplyString {
         }
         results[0] += d;
         
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int n : results)
-            stringBuilder.append(n);
-        
-        return stringBuilder.toString();
+        return formatProduct(results);
+    }
+
+    private String formatProduct(int[] digits) {
+        // Skip leading zeroes, but keep the last digit when the product is zero.
+        int start = 0;
+        while (start < digits.length - 1 && digits[start] == 0) {
+            start++;
+        }
+        StringBuilder product = new StringBuilder();
+        for (int i = start; i < digits.length; i++) {
+            product.append(digits[i]);
+        }
+        return product.toString();
     }
 }

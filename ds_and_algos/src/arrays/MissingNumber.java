@@ -16,22 +16,10 @@ public class MissingNumber {
     }
 
     /**
-     * Sort the array of numbers.
-     * check if current value + 1 (arr[i]+1 = arr[i+1] (value in the next index))
-     * if not return value in current index + 1
-     * @param arr
-     * @return
+     * After sorting, the first mismatch with i + 1 reveals the gap, even at index 0.
      */
     static int missingNum(int[] arr){
-        if(arr.length == 0) return 0;
-        Arrays.sort(arr);
-
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] + 1 == arr[i+1])
-                continue;
-            else return arr[i] + 1;
-        }
-        return 0;
+        return getMissingNumber(arr);
     }
     
     /**
@@ -46,7 +34,8 @@ public class MissingNumber {
      */
     static int getMissingNumber(int[] nums) {
         Arrays.sort(nums);
-        int missed = 0;
+        // If every position matches, the missing number is just past the array.
+        int missed = nums.length + 1;
         for (int i = 0; i < nums.length; i++) {
             int index = i + 1;
             if (nums[i] != index) {
@@ -65,11 +54,11 @@ public class MissingNumber {
      */
     static int getMissingNumber2(int[] nums) {
         int n = nums.length;
-        int total = (n + 1) * (n + 2) / 2;
+        long total = (n + 1L) * (n + 2L) / 2;
         
         for (int i = 0; i < nums.length; i++) {
             total -= nums[i];
         }
-        return total;
+        return (int) total;
     }
 }

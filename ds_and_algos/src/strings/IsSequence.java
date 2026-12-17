@@ -29,10 +29,10 @@ public class IsSequence {
      * @return
      */
     private static boolean isSubsequence(String s, String t) {
-        if(s.length() < 0 || s.length() > 100)
+        // Deletion can shorten t, but it cannot make it longer.
+        if (s.length() > t.length()) {
             return false;
-        if(t.length() < 0 || t.length() > Math.pow(10,4))
-            return false;
+        }
 
         if(s.length() == 0)
             return true;

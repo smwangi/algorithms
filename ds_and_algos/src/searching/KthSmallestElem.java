@@ -36,7 +36,8 @@ public class KthSmallestElem {
         int high = Arrays.stream(arr).max().getAsInt();
         // Modified binary search
         while (low <= high) {
-            int mid = low + (high - low) / 2;
+            // These bounds are values, not indices: high - low may span the entire int range.
+            int mid = (int) (low + ((long) high - low) / 2);
             // To store the count of elements from the array
             // which are less than mid and
             // the elements which are equal to mid

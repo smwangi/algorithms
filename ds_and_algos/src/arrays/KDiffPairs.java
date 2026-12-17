@@ -31,8 +31,13 @@ public class KDiffPairs {
                 }
                 continue;
             }
-            res += map.getOrDefault(i + k, 0);
-            res += map.getOrDefault(i - k, 0);
+            // MAX_VALUE + 1 wraps to MIN_VALUE in int, but they are not neighbours.
+            if ((long) i + k <= Integer.MAX_VALUE) {
+                res += map.getOrDefault(i + k, 0);
+            }
+            if ((long) i - k >= Integer.MIN_VALUE) {
+                res += map.getOrDefault(i - k, 0);
+            }
 
             map.put(i, 1);
         }
@@ -63,10 +68,9 @@ public class KDiffPairs {
             while (iterator.hasNext()){
                 int val = iterator.next();
 
-                int pair = val - k;
-
-                if(set.contains(pair))
+                if ((long) val - k >= Integer.MIN_VALUE && set.contains(val - k)) {
                     result++;
+                }
             }
         }
         System.out.println(result);

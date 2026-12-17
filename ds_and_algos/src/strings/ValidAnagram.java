@@ -35,6 +35,10 @@ public class ValidAnagram {
         int[] chars = new int[26];
         
         for (int i =0; i < s.length(); i++) {
+            // The compact table only covers a-z. Use the map for other characters.
+            if (s.charAt(i) < 'a' || s.charAt(i) > 'z' || t.charAt(i) < 'a' || t.charAt(i) > 'z') {
+                return isAnagram(s, t);
+            }
             chars[s.charAt(i)-'a']++;
             chars[t.charAt(i)-'a']--;
         }

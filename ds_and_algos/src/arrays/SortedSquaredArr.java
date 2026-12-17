@@ -28,11 +28,13 @@ public class SortedSquaredArr {
             System.out.print(res[i] + " ");
     }
     public static int[] sortedSquaredArray(int[] array) {
+        // Square into a separate array so callers can reuse the sorted input.
+        int[] result = new int[array.length];
         for (int i = 0; i < array.length; i++) {
-            array[i] = array[i] * array[i];
+            result[i] = array[i] * array[i];
         }
-        Arrays.sort(array);
-        return array;
+        Arrays.sort(result);
+        return result;
     }
     /**
      * Two pointer method.

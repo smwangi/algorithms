@@ -7,17 +7,16 @@ public class MergeSortedArray {
     public static void main(String[] args) {
 
         int[] nums1 = { 3, 7 };//{1, 5, 9, 10, 15, 20};//{1, 2, 3, 0, 0, 0};
-        int m = 3, n = 3;
         int[] nums2 = { 4, 8, 11 };//{2, 3, 8, 13};//{2,5,6};
-        System.out.println(Arrays.toString(mergedSorted(nums1,m,nums2,n)));
+        int m = nums1.length, n = nums2.length;
+        System.out.println(Arrays.toString(mergedSorted(Arrays.copyOf(nums1, m + n), m, nums2, n)));
         System.out.println(Arrays.toString(merge(nums1, nums2)));
     }
 
     private static int[] mergedSorted(int[]nums1, int m, int[] nums2, int n){
-        for(int i = m, j= 0; i < nums1.length; i++,j++)
-            nums1[i] = nums2[j];
-
-        Arrays.sort(nums1);
+        // Place the n valid values directly after the m valid values in the first array.
+        System.arraycopy(nums2, 0, nums1, m, n);
+        Arrays.sort(nums1, 0, m + n);
         return nums1;
         
     }

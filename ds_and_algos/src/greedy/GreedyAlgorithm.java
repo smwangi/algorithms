@@ -75,11 +75,10 @@ public class GreedyAlgorithm {
         // Find count of negative numbers,
         // count of zeros, maximum valued
         // negative number, minimum valued
-        // positive number and product of non-zero numbers
-        int negMax = Integer.MIN_VALUE;
+        // positive number
+        int negMaxIndex = -1;
         int posMin = Integer.MAX_VALUE;
         int countNeg = 0, countZero = 0;
-        int product = 1;
 
         for (int i = 0; i< n; i++) {
             // If number is 0, count it but don't multiply
@@ -90,14 +89,15 @@ public class GreedyAlgorithm {
             // Count negatives and keep track of maximum valued negative
             if (a[i] < 0) {
                 countNeg++;
-                negMax = Math.max(negMax, a[i]);
+                if (negMaxIndex == -1 || a[i] > a[negMaxIndex]) {
+                    negMaxIndex = i;
+                }
             }
 
             // Find minimum valued positive number
             if (a[i] > 0) {
                 posMin = Math.min(posMin, a[i]);
             }
-            product *= a[i];
         }
 
         // If they're all zeros or zero is present but no negative number is present
@@ -110,10 +110,14 @@ public class GreedyAlgorithm {
             return posMin;
         }
 
-        // If they're even number except zero of negative numbers
-        if (countNeg % 2 == 0 && countNeg != 0) {
-            // Otherwise result is product of all non-zeros divided by maximum valued negative.
-            product = product / negMax;
+        // Skip one negative before multiplying when needed. Multiplying first can
+        // overflow even when the answer fits, e.g. [-50000, -50000] gives -50000.
+        int skip = countNeg % 2 == 0 ? negMaxIndex : -1;
+        int product = 1;
+        for (int i = 0; i < n; i++) {
+            if (a[i] != 0 && i != skip) {
+                product *= a[i];
+            }
         }
 
         return product;

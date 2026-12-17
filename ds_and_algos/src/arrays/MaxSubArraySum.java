@@ -34,7 +34,8 @@ public class MaxSubArraySum {
         int curr = nums[0];
         int max = nums[0];
         for (int i = 1; i < nums.length; i++) {
-            curr = Math.max(nums[i], curr + nums[i]);
+            // Adding a negative prefix cannot help and may underflow before the comparison.
+            curr = nums[i] + Math.max(0, curr);
             max = Math.max(curr, max);
         }
         return max;

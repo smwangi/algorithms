@@ -38,15 +38,26 @@ public class PairWithGivenSum {
     }
 
     static void pairWithGivenSum(int[] arr, int target){
-        Map<Integer,Integer> indices = new HashMap<>();
-        int newTarget = target - 30;
+        Map<Long, Integer> indices = new HashMap<>();
+        long newTarget = target - 30L;
+        int largest = Integer.MIN_VALUE;
+        int first = -1;
+        int second = -1;
         for (int i = 0; i < arr.length; i++) {
-            for (int j = i+1; j<arr.length;j++) {
-                if (arr[i]+arr[j] == newTarget) {
-                    indices.put(i,j);
+            // Look up before inserting so the two indices are always distinct.
+            Integer j = indices.get(newTarget - arr[i]);
+            if (j != null) {
+                int candidate = Math.max(arr[i], arr[j]);
+                if (candidate > largest) {
+                    first = j;
+                    second = i;
+                    largest = candidate;
                 }
             }
+            indices.putIfAbsent((long) arr[i], i);
         }
-        indices.entrySet().stream().forEach(System.out::println);
+        if (first != -1) {
+            System.out.println(first + "=" + second);
+        }
     }
 }

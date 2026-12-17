@@ -73,15 +73,14 @@ public class MSInterviewPrep {
     }
 }
 class ArrayQuestions {
-    //Misssing number 1 to 100
-    int  missingNumber(int[] nums) {
-        
-        for(int i = 0; i < nums.length; i++) {
-            if(nums[i] + 1 != nums[i + 1]) {
-                return nums[i] + 1;
+    /** In sorted 1..n, the first mismatch is the missing value. No mismatch means n is missing. */
+    int missingNumber(int[] nums) {
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != i + 1) {
+                return i + 1;
             }
         }
-        return 0;
+        return nums.length + 1;
     }
     /**
      * Java method to find missing number in array of size n containing
@@ -91,14 +90,14 @@ class ArrayQuestions {
      * n(n+1)/2
      */
     int getMissingNumber(int[] nums) {
-        int expectedSum = 6 * ((6 + 1) / 2);
-        System.out.println("Expected Sum: "+expectedSum);
-        int actualSum = 0;
+        long n = nums.length + 1L;
+        long expectedSum = n * (n + 1) / 2;
+        long actualSum = 0;
         for (int i : nums) {
             actualSum += i;
         }
         
-        return expectedSum - actualSum;
+        return Math.toIntExact(expectedSum - actualSum);
     }
     //Single number
     int duplicateNumber() {
@@ -183,13 +182,13 @@ class ArrayQuestions {
     
     //Kadane's algorithm ()
     int arrayMaxConsecutiveSum(int[] inputArray) {
-        int max_sum = inputArray[0];
-        int current_sum = max_sum;
+        long max_sum = inputArray[0];
+        long current_sum = max_sum;
         for (int i = 1; i < inputArray.length; i++) {
             current_sum = Math.max(inputArray[i] + current_sum, inputArray[i]);
             max_sum = Math.max(current_sum, max_sum);
         }
-        return max_sum;
+        return Math.toIntExact(max_sum);
     }
     
     /**
@@ -466,9 +465,8 @@ class ArrayQuestions {
     void rightRotateArray(int[] nums, int k) {
         int[] temp = new int[nums.length];
         for (int i = 0; i < nums.length; i++) {
-            int val = (i + k)%nums.length;
-            System.out.println("i+k % nums.length Ans: "+ val+" nums[i]"+nums[i]+" i "+i+" k "+k+" i+k % nums.length "+i+k+nums.length);
-            temp[(i + k) % nums.length] = nums[i];
+            int destination = (int) (((long) i + k) % nums.length);
+            temp[destination] = nums[i];
         }
         for (int i = 0; i < nums.length; i++) {
             nums[i] = temp[i];
@@ -476,12 +474,15 @@ class ArrayQuestions {
         System.out.println(Arrays.toString(temp));
     }
     void rotate(int[] nums, int k) {
+        if (nums.length == 0) {
+            return;
+        }
         k = k % nums.length;
         
         reverse(nums, 0, nums.length - 1); //Reverse All numbers
         reverse(nums, 0, k - 1); //Reverse first k numbers
         reverse(nums, k, nums.length - 1); // Reverse the last n-k numbers
-        System.out.println("Rotated Arr: "+nums);
+        System.out.println("Rotated Arr: " + Arrays.toString(nums));
     }
     void reverse(int[] nums, int start, int end) {
         int temp;
@@ -496,7 +497,9 @@ class ArrayQuestions {
     
     int[] moveZeros(int[] nums) {
     
-        if (nums.length == 0 || nums == null) return nums;
+        if (nums == null || nums.length == 0) {
+            return nums;
+        }
         int idx = 0;
         for (int i = 0; i < nums.length; i++) {
             if (nums[i] != 0)
@@ -529,18 +532,19 @@ class ArrayQuestions {
     }
     
     void mergeSort(int[] input, int start, int end) {
-        // break problem into smaller structurally identical problems
-        int mid = (start + end) / 2;
-        if (start < end) {
-            mergeSort(input, start, mid);
-            mergeSort(input, mid + 1, end);
+        // A range of zero or one element is sorted and has no second half to merge.
+        if (start >= end) {
+            return;
         }
+        int mid = start + (end - start) / 2;
+        mergeSort(input, start, mid);
+        mergeSort(input, mid + 1, end);
         
         //Merge solved pieces to get solution to original problem
         int i = 0, first = start, last = mid + 1;
         int[] tmp = new int[end - start + 1];
         
-        while (first <= mid) {
+        while (first <= mid && last <= end) {
             tmp[i++] = input[first] < input[last] ? input[first++] : input[last++];
         }
     
@@ -646,7 +650,7 @@ class ArrayQuestions {
     }
     
     /**
-     * Find the smallest subarray length whose sum of elements is greater than `k`
+     * For nonnegative values, find the shortest subarray with sum strictly greater than k, or 0 if absent.
      * @param nums
      * @param k
      * @return
@@ -656,7 +660,7 @@ class ArrayQuestions {
         //Stores the result
         int len = Integer.MAX_VALUE;
         //Stores Current Window Sum
-        int windowSum = 0;
+        long windowSum = 0;
         //Stores the window starting point
         int l = 0;
         for (int r = 0; r < nums.length; r++) {
@@ -672,8 +676,7 @@ class ArrayQuestions {
             }
         }
         
-        System.out.println("Smallest Window Len: "+len+ " l "+l+" r ");
-        return len;
+        return len == Integer.MAX_VALUE ? 0 : len;
     }
     
     /**
@@ -750,7 +753,7 @@ class ArrayQuestions {
     void subArrayHavingGivenSum(int[] arr, int sum) {
     
         //Maintains the sum of the current window
-        int windowSum = 0;
+        long windowSum = 0;
         
         //maintain a window `[low, high - 1]`
         int high = 0;
@@ -758,7 +761,7 @@ class ArrayQuestions {
         //consider every subarray starting from the `low` index
         for (int low = 0; low < arr.length; low++) {
             //if the current window's sum is less than the given sum then add elements to the current window from the right
-            while (windowSum < sum && high < arr.length) {
+            while ((high == low || windowSum < sum) && high < arr.length) {
                 windowSum += arr[high++];
             }
             
@@ -786,13 +789,13 @@ class ArrayQuestions {
      */
     public static boolean findSubArray(int[] arr, int sum) {
         //Create an empty set
-        Set<Integer> set = new HashSet<>();
+        Set<Long> set = new HashSet<>();
         
         //Insert number 0 into the set to handle the case when a subarray with the given sum starts from index 0
-        set.add(0);
+        set.add(0L);
         
         //Keep track of the sum of elements so far
-        int sum_so_far = 0;
+        long sum_so_far = 0;
         
         //traverse the given array
         for (int i : arr) {
@@ -817,13 +820,13 @@ class ArrayQuestions {
      */
     void findSubArray2(int[] arr, int sum) {
         //Create an empty map
-        Map<Integer, Integer> map = new HashMap<>();
+        Map<Long, Integer> map = new HashMap<>();
         
         //Insert `(0, -1)` pair into the set to handle the case when a sub array with the given sum starts from index 0
-        map.put(0, -1);
+        map.put(0L, -1);
         
         // keep track of sum of elements so far
-        int sum_so_far = 0;
+        long sum_so_far = 0;
         
         //traverse the given array
         for (int i = 0; i < arr.length; i++) {
@@ -870,7 +873,7 @@ class ArrayQuestions {
         for (int i = 0; i < first.length; i++) {
             for (int j = 0; j < second.length; j++) {
                 //update the closest pair if the current pair `(i, j)` is more closer to `sum`
-                if (Math.abs(first[i] + second[j] - sum) < Math.abs(first[x] + second[y] - sum)) {
+                if (Math.abs((long) first[i] + second[j] - sum) < Math.abs((long) first[x] + second[y] - sum)) {
                     x = i;
                     y = j;
                 }
@@ -1033,15 +1036,16 @@ class ArrayQuestions {
         return max;
     }
     
+    /** For nonnegative values, equality also counts: [4, 3] reaches a target of 7. */
     int minSubArrayLen(int s, int[] nums) {
         int result = Integer.MAX_VALUE;
         int left = 0;
-        int value_sum = 0;
+        long value_sum = 0;
         
         for (int i = 0; i < nums.length; i++) {
             value_sum += nums[i];
             
-            while (value_sum > s) {
+            while (left <= i && value_sum >= s) {
                 result = Math.min(result, i + 1 - left);
                 value_sum -= nums[left];
                 left++;
@@ -1053,7 +1057,7 @@ class ArrayQuestions {
     int[] findLongestSubArraySum(int target, int[] nums) {
         int[] result = new int[] {-1};
         int left = 0;
-        int value_sum = 0;
+        long value_sum = 0;
         int right = 0;
         
         while (right < nums.length) {
@@ -1073,6 +1077,9 @@ class ArrayQuestions {
     int[] productOfArrayExceptSelf(int[] nums) {
         int N = nums.length;
         int[] output_arr = new int[N];
+        if (N == 0) {
+            return output_arr;
+        }
         output_arr[0] = 1;
         
         for (int i = 1; i < N; i++) {
@@ -1100,9 +1107,10 @@ class ArrayQuestions {
         int index = -1;
         int start = 0;
         int end = nums.length - 1;
-        while (start < end) {
+        // Remember a match, but keep looking to its left for an earlier copy.
+        while (start <= end) {
             int midpoint = start + (end - start)/2;
-            if (nums[midpoint] > target) {
+            if (nums[midpoint] >= target) {
                 end = midpoint -1;
             } else {
                 start = midpoint + 1;
@@ -1118,7 +1126,7 @@ class ArrayQuestions {
         int start = 0;
         int end = nums.length - 1;
         
-        while (start < end) {
+        while (start <= end) {
             int midpoint = start + (end-start)/2;
             if(nums[midpoint] <= target) {
                 start = midpoint + 1;
@@ -1163,33 +1171,20 @@ class ArrayQuestions {
     public int[] twoSum(int[] numbers, int target) {
         int left = 0, right = numbers.length - 1;
         while (left < right) {
-            int sum = numbers[left] + numbers[right];
-            if (sum > target)
+            long sum = (long) numbers[left] + numbers[right];
+            if (sum > target) {
                 right -= 1;
-            else if (sum < target)
+            } else if (sum < target) {
                 left += 1;
-            else {
-                return new int[]{left + 1, right + 1};
+            } else {
+                return new int[] {left + 1, right + 1};
             }
         }
-        return new int[]{left + 1, right + 1};
+        return new int[] {-1, -1};
     }
     
     public int[] twoSum2(int[] nums, int target) {
-        int[] res = {-1, -1};
-        for (int i = 0, j = nums.length - 1; i < j;) {
-            if (nums[i] + nums[j] == target) {
-                res[0] = i + 1;
-                res[1] = i + 1;
-                return res;
-            }
-            if (nums[i] + nums[j] > target) {
-                j--;
-            } else {
-                i++;
-            }
-        }
-        return res;
+        return twoSum(nums, target);
     }
 }
 /**

@@ -10,12 +10,13 @@ public class RotateImage {
 
     static int[][] rotateImage(int[][]a){
         int rowLen = a.length;
-        int colLen = a[0].length;
+        int colLen = rowLen == 0 ? 0 : a[0].length;
 
-        int[][] temp = new int[rowLen][colLen];
+        // A clockwise turn maps each source row to a column, starting at the right.
+        int[][] temp = new int[colLen][rowLen];
         for (int i = 0; i < rowLen; i++){
             for(int j = 0; j< colLen;j++){
-                temp[i][j] = a[rowLen-j-1][i];
+                temp[j][rowLen - 1 - i] = a[i][j];
             }
         }
         return temp;

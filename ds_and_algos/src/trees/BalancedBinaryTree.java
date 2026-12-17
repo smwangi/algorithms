@@ -63,9 +63,8 @@ public class BalancedBinaryTree {
     }
     boolean balance = true;
     public boolean isBalanced2(TreeNode root) {
-        if (root == null) {
-            return balance;
-        }
+        // A previous unbalanced tree says nothing about this one.
+        balance = true;
         isBalancedHelper(root);
         return balance;
     }

@@ -38,6 +38,9 @@ public class OddEven {
      * But if the smallest value is odd, then insert an odd value from list 2 and even value from list 1 to original array and so on.
      */
     static void alternateRearrange(int[] arr, int n) {
+        if (n == 0) {
+            return;
+        }
         Arrays.sort(arr);
         List<Integer> l1 = new ArrayList<>();
         List<Integer> l2 = new ArrayList<>();

@@ -3,7 +3,7 @@ package searching;
 /**
  * Search an element in a sorted and rotated array with duplicates
  *
- * Given an array arr[] which is sorted and rotated, the task is to find an element in the rotated array (with duplicates) in O(log n) time.
+ * Search a rotated sorted array in O(log n) typical time. Equal values can force O(n) work.
  * Note: Print the index where the key exists. In case of multiple answer print any of them
  *
  * Examples:
@@ -38,32 +38,27 @@ public class SearchRotatedArr {
     // key in arr[l..h] if the key is present
     // otherwise return -1
     static int search(int[] arr, int l, int h, int key) {
-        if (l > h)
-            return -1;
-        int mid = l + (h - l) / 2;
-        if (arr[mid] == key)
-            return mid;
-        if (arr[l] == arr[mid] && (arr[h]) == arr[mid]) {
-            l++;
-            h--;
-            return search(arr, l, h, key);
-        } else if (arr[l] <= arr[mid]) {
-            // if arr[l....mid] is sorted
-            // As this subarray is sorted, we can quickly
-            // check if key lies in any of the halves
-            if (key >= arr[l] && key <= arr[mid])
-                return search(arr, l, mid - 1, key);
-            // If key does not lie in the first half
-            // subarray then divide the other half
-            // into two subarrays such that we can
-            // quickly check if key lies in the other half
-            else
-                return search(arr, mid + 1, h, key);
+        while (l <= h) {
+            int mid = l + (h - l) / 2;
+            if (arr[mid] == key) {
+                return mid;
+            }
+            // Equal ends hide the pivot. Both are known misses, so discard them without recursion.
+            if (arr[l] == arr[mid] && arr[h] == arr[mid]) {
+                l++;
+                h--;
+            } else if (arr[l] <= arr[mid]) {
+                if (arr[l] <= key && key < arr[mid]) {
+                    h = mid - 1;
+                } else {
+                    l = mid + 1;
+                }
+            } else if (arr[mid] < key && key <= arr[h]) {
+                l = mid + 1;
+            } else {
+                h = mid - 1;
+            }
         }
-        // If arr[l..mid] first subarray is not sorted
-        // then arr[mid... h] must be sorted subarray
-        else  if (key >= arr[mid] && key <= arr[h])
-            return search(arr, mid + 1, h, key);
-        return search(arr, l , mid - 1, key);
+        return -1;
     }
 }

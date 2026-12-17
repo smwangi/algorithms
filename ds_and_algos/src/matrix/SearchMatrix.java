@@ -80,7 +80,7 @@ public class SearchMatrix {
         // element
         while (i < n && j >= 0) {
             if (mat[i][j] == x) {
-                System.out.println("n found at "+i+","+j);
+                System.out.println("Element found at (" + i + "," + j + ")");
                 return;
             }
             if (mat[i][j] > x)
@@ -88,5 +88,6 @@ public class SearchMatrix {
             else
                 i++;
         }
+        System.out.println("Element not found");
     }
 }

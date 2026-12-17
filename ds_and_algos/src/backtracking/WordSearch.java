@@ -38,14 +38,20 @@ public class WordSearch {
     }
 
     static boolean exists(char[][] board, String word) {
-        int m = board.length;
-        int n = board[0].length;
+        if (word.isEmpty()) {
+            return true;
+        }
+        // Keep marks separate: '#' can itself be a character in the word.
+        boolean[][] visited = new boolean[board.length][];
+        for (int i = 0; i < board.length; i++) {
+            visited[i] = new boolean[board[i].length];
+        }
 
         // iterate over each cell in the grid
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[i].length; j++) {
                 // perform DFS for each cell in the grid
-                if (dfs(board, i, j, word, 0)) {
+                if (dfs(board, visited, i, j, word, 0)) {
                     return true; // word found
                 }
             }
@@ -54,29 +60,25 @@ public class WordSearch {
         return false;
     }
 
-    private static boolean  dfs(char[][] board, int i, int j, String word, int idx) {
+    private static boolean dfs(char[][] board, boolean[][] visited, int i, int j, String word, int idx) {
         // Check if all characters in the word have been matched
         if (idx == word.length()) {
             return true;
         }
 
         // Check boundary constraints and if the current cell matches the current character in the word
-        if (i < 0 || i >= board.length || j < 0 || j >= board[0].length || board[i][j] != word.charAt(idx)) {
+        if (i < 0 || i >= board.length || j < 0 || j >= board[i].length
+                || visited[i][j] || board[i][j] != word.charAt(idx)) {
             return false;
         }
 
-        // Mark the current cell as visited by temporarily changing its value
-        char temp = board[i][j];
-        board[i][j] = '#'; // Marked as visited
-
-        // Explore the adjacent cells in all four directions
-        boolean found = dfs(board, i + 1, j, word, idx + 1) ||
-        dfs(board, i - 1, j, word, idx + 1) ||
-        dfs(board, i, j + 1, word, idx + 1) ||
-        dfs(board, i, j - 1, word, idx + 1);
-
-        // Restore the original value of the current cell
-        board[i][j] = temp;
+        // A mark belongs only to this path. Other paths can use the cell again.
+        visited[i][j] = true;
+        boolean found = dfs(board, visited, i + 1, j, word, idx + 1)
+                || dfs(board, visited, i - 1, j, word, idx + 1)
+                || dfs(board, visited, i, j + 1, word, idx + 1)
+                || dfs(board, visited, i, j - 1, word, idx + 1);
+        visited[i][j] = false;
 
         return found;
     }

@@ -29,14 +29,14 @@ public class BacktrackingCls {
         int N = 4;
         // Indicates row-col+N-1
         // N-1 is used for shifting the difference to store negative indices
-        int[] leftDiagonal = new int[30];
+        int[] leftDiagonal;
 
         // Indicates row+col
         // used to check whether a queen can be placed on the right diagonal or not
-        int[] rightDiagonal = new int[30];
+        int[] rightDiagonal;
 
         // Indicates column and used to check whether a queen can be placed in a row or not
-        int[] columnArr = new int[30];
+        int[] columnArr;
 
         void printSolution(int[][] board)   {
             for (int i = 0; i < N; i++) {
@@ -53,7 +53,12 @@ public class BacktrackingCls {
             if (col >= N) {
                 return true;
             }
-
+            if (col == 0 || leftDiagonal == null) {
+                // A new board has no occupied rows or diagonals, even after a previous win.
+                leftDiagonal = new int[2 * N - 1];
+                rightDiagonal = new int[2 * N - 1];
+                columnArr = new int[N];
+            }
             // Consider this column and try placing this queen in all rows one by one
             for (int i = 0; i < N; i++) {
                 int idx1 = i - col + N - 1;

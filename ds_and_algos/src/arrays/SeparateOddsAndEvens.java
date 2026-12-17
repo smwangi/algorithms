@@ -31,21 +31,7 @@ public class SeparateOddsAndEvens {
      * @param arr
      */
     private static void separate(int[] arr){
-        int l = 0, r = arr.length-1;
-        while (l < r){
-            if(arr[r] % 2 == 0){
-                int temp = arr[l];
-                arr[l] = arr[r];
-                arr[r] = temp;
-            }else if(arr[l] % 2 !=0){
-                int temp = arr[r];
-                arr[r] = arr[l];
-                arr[l] = temp;
-            }
-            l++;
-            r--;
-        }
-
+        arrange(arr);
     }
     //Alternative
     public static int[] arrange(int [] arrA){
@@ -53,11 +39,12 @@ public class SeparateOddsAndEvens {
         int right = arrA.length-1;
 
         while(left<right){
-            if(arrA[left]%2==0)
+            // Advance a pointer only when its end is correct. Negative odds have remainder -1.
+            if (arrA[left] % 2 == 0) {
                 left++;
-            else if(arrA[right]%2==1)
+            } else if (arrA[right] % 2 != 0) {
                 right--;
-            else{
+            } else {
                 //swap left and right elements
                 int temp = arrA[left];
                 arrA[left] = arrA[right];

@@ -35,10 +35,12 @@ public class SquareRoot {
         // Do binary search for floor(sqrt(x))
         long start = 1, end = x, ans = 0;
         while (start <= end) {
-            int mid = (int) (start + (end - start) / 2);
+            // Even when x fits in an int, squaring a candidate above 46340 does not.
+            long mid = start + (end - start) / 2;
             // If x is a perfect square
-            if (mid * mid == x)
-                return mid;
+            if (mid * mid == x) {
+                return (int) mid;
+            }
             // since we need floor, we update answer when mid*mid is smaller than x, and move closer to sqrt(x)
             if (mid * mid < x) {
                 start = mid + 1;

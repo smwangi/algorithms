@@ -1,10 +1,11 @@
 package interviews;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Set;
@@ -75,7 +76,10 @@ public class AmazonTopKFreqWords {
 
         //Store words and their count
         Map<String,Integer>map = new HashMap<>();
-        HashSet<String> set = new HashSet<>(Arrays.asList(keywords));
+        Set<String> set = new HashSet<>();
+        for (String keyword : keywords) {
+            set.add(keyword.toLowerCase(Locale.ROOT));
+        }
         List<String> ans = new ArrayList<>();
 
         for (String s: reviews){
@@ -84,15 +88,17 @@ public class AmazonTopKFreqWords {
             Set<String> added = new HashSet<>();
 
             for (String str: strings){
-                str = str.toLowerCase();
-                if(set.contains(str) && !added.contains(str)){
-                    map.put(str, map.getOrDefault(str,0)+1);
-                    added.add(str);
+                str = str.toLowerCase(Locale.ROOT);
+                if (set.contains(str) && added.add(str)) {
+                    map.merge(str, 1, Integer::sum);
                 }
             }
         }
 
-        PriorityQueue<Map.Entry<String,Integer>> priorityQueue = new PriorityQueue<>((a,b)-> a.getValue() == b.getValue() ? a.getKey().compareTo(b.getKey()) : b.getValue() - a.getValue() );
+        // Compare counts by value, not by the identity of the boxed Integer objects.
+        PriorityQueue<Map.Entry<String, Integer>> priorityQueue = new PriorityQueue<>(
+                Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
+                        .thenComparing(Map.Entry.comparingByKey()));
         priorityQueue.addAll(map.entrySet());
 
 

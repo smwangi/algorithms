@@ -31,13 +31,47 @@ public class MinWindowString {
     //how to a solution for the minimum window substring that has a linear time complexity by using the two-pointer
     // sliding window approach and hash tables.
     static String minWindowString(String s, String t) {
-        if (s.length() == 0 || t.length() == 0) return "";
+        if (s.isEmpty() || t.isEmpty()) {
+            return "";
+        }
 
         Map<Character, Integer> charsInT = new HashMap<>();
         for (int i = 0; i < t.length(); i++) {
             char c = t.charAt(i);
             charsInT.put(c, charsInT.getOrDefault(c, 0) + 1);
         }
-        return "";
+        // Positive counts are still needed; negative counts are spare copies.
+        // Count every missing letter, so "aad" needs two 'a's, not just one.
+        int missing = t.length();
+        int left = 0;
+        int bestStart = 0;
+        int bestLength = Integer.MAX_VALUE;
+        for (int right = 0; right < s.length(); right++) {
+            char added = s.charAt(right);
+            int needed = charsInT.getOrDefault(added, 0);
+            if (needed > 0) {
+                missing--;
+            }
+            charsInT.put(added, needed - 1);
+
+            // Shrink while the window still covers all of t.
+            while (missing == 0) {
+                int length = right - left + 1;
+                if (length < bestLength) {
+                    bestStart = left;
+                    bestLength = length;
+                }
+                char removed = s.charAt(left++);
+                int remaining = charsInT.get(removed) + 1;
+                charsInT.put(removed, remaining);
+                if (remaining > 0) {
+                    missing++;
+                }
+            }
+        }
+        if (bestLength == Integer.MAX_VALUE) {
+            return "";
+        }
+        return s.substring(bestStart, bestStart + bestLength);
     }
 }

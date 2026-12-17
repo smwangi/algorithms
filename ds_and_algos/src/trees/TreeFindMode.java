@@ -39,11 +39,15 @@ public class TreeFindMode {
     public static void main(String[] args) {
         TreeFindMode fMode = new TreeFindMode();
         TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
+        root.right = new TreeNode(2);
         root.right.left = new TreeNode(2);
         fMode.findMode(root);
     }
     public int[] findMode(TreeNode root) {
+        // Equal values form a run in inorder, but never across separate trees.
+        prev = null;
+        max = 0;
+        cnt = 0;
         List<Integer> ans = new ArrayList<>();
         inOrder(root,ans);
         int[] res = new int[ans.size()];

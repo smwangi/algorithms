@@ -14,8 +14,7 @@ public class Product1toN {
     public static int product1toN(int n) {
         int result = 1;
         for (int i = 1; i <= n; i++) {
-            //assume n > 1;
-            result *= i;
+            result = Math.multiplyExact(result, i);
         }
         return result;
     }

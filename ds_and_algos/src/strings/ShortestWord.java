@@ -13,13 +13,14 @@ public class ShortestWord {
     }
 
     static int shortestWord(String s){
-        return Stream.of(s.split(" "))
+        // A run of whitespace separates words; it isn't a zero-length word.
+        return Stream.of(s.strip().split("\\s+"))
                 .mapToInt(String::length)
                 .min()
                 .getAsInt();
     }
 
     static int findShort(String s){
-        return Arrays.stream(s.split(" ")).mapToInt(String::length).min().getAsInt();
+        return Arrays.stream(s.strip().split("\\s+")).mapToInt(String::length).min().getAsInt();
     }
 }

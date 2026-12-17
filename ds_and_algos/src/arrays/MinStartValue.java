@@ -1,7 +1,5 @@
 package arrays;
 
-import java.util.Arrays;
-
 /**
  *
  Traverse the array and keep summing the elements and keep updating the minValue at each point.
@@ -20,64 +18,34 @@ public class MinStartValue {
 
     static int minStartValue(int[] nums){
 
-        int sum = 0;
-        int min = Integer.MAX_VALUE;
+        long sum = 0;
+        long min = 0;
 
         for(int i=0; i < nums.length;i++){
             sum += nums[i];
             min = Math.min(min, sum);
         }
-        if(min > 0)
-            return 1;
-        return min*(-1)+1;
+        return (int) (1 - min);
     }
 
     static int minStartVal(int[] nums){
 
-        int current = 1, startVal = 1;
+        long current = 1, startVal = 1;
 
         for(int i = 0; i < nums.length; i++){
             current +=nums[i];
 
-            while (current < 1){
-                current +=1;
-                startVal +=1;
+            if (current < 1) {
+                // Raise the starting value by the whole deficit in one step.
+                startVal += 1 - current;
+                current = 1;
             }
         }
-        return startVal;
+        return (int) startVal;
     }
 
     public static int minStartValueA(int[] nums){
-        //Let min start value = 1;
-        int startValue = 1;
-        Arrays.sort(nums);
-        Arrays.stream(nums).forEachOrdered(System.out::println);
-        if(nums[0] >= 1)
-            return startValue;
-        else {
-
-
-            int i = 1;
-            while (true) {
-                int sum = i;
-                boolean found = true;
-
-                for (int j = 0; j < nums.length; j++) {
-                    sum = sum + nums[j];
-                    if (sum < 1) {
-                        found = false;
-                        break;
-                    }
-                }
-                if (found) {
-                    startValue = i;
-                    break;
-                }
-                i++;
-            }
-
-        }
-    System.out.println("//");
-        return startValue;
+        // Prefix sums depend on order: [5, -5] needs 1, but [-5, 5] needs 6.
+        return minStartValue(nums);
     }
 }

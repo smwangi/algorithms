@@ -10,8 +10,13 @@ public class ImplementBST {
     public static void main(String[] args) {
     }
     
-    static void implementBST(int[] nums) {
-    
+    /** Build the searchable tree in insertion order. Duplicate keys do not add nodes. */
+    static ImplementBST implementBST(int[] nums) {
+        ImplementBST tree = new ImplementBST();
+        for (int key : nums) {
+            tree.nodeInsert(key);
+        }
+        return tree;
     }
     public void insert(int key) {
         this.root = insertRec(this.root, key);
@@ -121,11 +126,8 @@ public class ImplementBST {
     }
     
     boolean search(int key) {
-        nRoot = search_recursively(nRoot, key);
-        if (nRoot != null)
-            return true;
-        else
-            return false;
+        // A lookup returns a subtree (or null); it must not replace the root.
+        return search_recursively(nRoot, key) != null;
     }
     
     Node search_recursively(Node root, int key) {
@@ -178,8 +180,8 @@ public class ImplementBST {
         int val;
         
         public TreeNode(TreeNode left, TreeNode right, int val) {
-            this.left = null;
-            this.right = null;
+            this.left = left;
+            this.right = right;
             this.val = val;
         }
     

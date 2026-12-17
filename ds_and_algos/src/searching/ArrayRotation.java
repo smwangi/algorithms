@@ -37,14 +37,14 @@ public class ArrayRotation {
      */
     static int countRotations(int[] arr, int n) {
         // We basically find index of minimum element
-        int min = arr[0], min_index = -1;
-        for (int i = 0; i < n; i++) {
-            if (min > arr[i]) {
-                min = arr[i];
-                min_index = i;
+        // In an unrotated array the first element is already the minimum.
+        int minIndex = 0;
+        for (int i = 1; i < n; i++) {
+            if (arr[minIndex] > arr[i]) {
+                minIndex = i;
             }
         }
-        return min_index;
+        return minIndex;
     }
     /**
      * Time Complexity : O(n)

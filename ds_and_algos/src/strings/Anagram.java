@@ -8,6 +8,7 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.BasicFileAttributeView;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,15 +69,21 @@ public class Anagram {
     }
 
     static boolean isAnagram2(String s1, String s2){
-        return  false;
+        // Sorting puts equal letters (including repeats) in the same positions.
+        char[] first = s1.toCharArray();
+        char[] second = s2.toCharArray();
+        Arrays.sort(first);
+        Arrays.sort(second);
+        return Arrays.equals(first, second);
     }
 
     public static List<Integer> findAnagrams(String s, String p){
 
         List<Integer> result = new ArrayList<>();
 
-        if(s.length() == 0 || s == null)
+        if (s == null || p == null || p.isEmpty() || s.length() < p.length()) {
             return result;
+        }
 
         int[] char_counts = new int[26];
         for(char c : p.toCharArray()){
@@ -88,11 +95,16 @@ public class Anagram {
         int count = p.length();
 
         while (right < s.length()){
-            if (char_counts[s.charAt(right++)]-- >= 1)
+            // Both ends use the same buckets as the pattern: 'a' is bucket 0.
+            if (char_counts[s.charAt(right++) - 'a']-- >= 1) {
                 count--;
-            if (count == 0) result.add(left);
-            if (right-left == p.length() && char_counts[s.charAt(left++)]++ >= 0)
+            }
+            if (count == 0) {
+                result.add(left);
+            }
+            if (right - left == p.length() && char_counts[s.charAt(left++) - 'a']++ >= 0) {
                 count++;
+            }
         }
 
         return result;
@@ -118,7 +130,8 @@ public class Anagram {
         char[] chars = first.toCharArray();
         StringBuilder sb = new StringBuilder(second);
         for (char c : chars) {
-            int index = second.indexOf("" + c);
+            // Search only the letters left after earlier matches were removed.
+            int index = sb.indexOf(String.valueOf(c));
             if (index != -1) {
                 sb.deleteCharAt(index);
             } else {

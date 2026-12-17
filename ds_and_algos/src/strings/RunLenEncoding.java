@@ -24,6 +24,10 @@ public class RunLenEncoding {
         return sb.toString();
     }
     static String runLengthEncoding(String s) {
+        // No last character to flush if there are no runs.
+        if (s.isEmpty()) {
+            return "";
+        }
         StringBuilder sb = new StringBuilder();
         int currentRunLength = 1;
        

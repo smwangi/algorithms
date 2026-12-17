@@ -30,17 +30,10 @@ public class LinkedListMiddleElement {
         if (node == null)
             return null;
         
-        Node slow = head, fast = head;
-        
-        if (node != null) {
-            while (fast != null) {
-                fast = fast.next;
-                if (fast != null) {
-                    slow = slow.next;
-                    fast = fast.next;
-                }
-            }
-            
+        Node slow = node, fast = node;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
         }
         System.out.println("(printMiddle) The middle element is ["+slow.data+"]");
         return slow;
@@ -54,13 +47,12 @@ public class LinkedListMiddleElement {
     void printMiddle2() {
         int count = 0;
         Node mid = head;
-        while (head != null) {
-            //update middle when count is odd number
-            if (count % 2 == 0) {
+        for (Node current = head; current != null; current = current.next) {
+            // Move once per pair of nodes, without advancing the list's head.
+            if (count % 2 == 1) {
                 mid = mid.next;
             }
             count++;
-            head = head.next;
         }
         if (mid != null)
             System.out.println("(printMiddle2) The middle element is [" +

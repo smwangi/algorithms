@@ -140,7 +140,8 @@ public class MinimumDeletionsToMakeCharFreqUnique {
         //Iterate from left to right and if the count is the same reduce the right
         for(int i =0;i<counts.length-1;i++){
             for(int j = i+1; j<counts.length;j++){
-                if(counts[i]>0 && counts[i]==counts[j]){
+                // Integer == compares objects; equal counts like 128 can be distinct objects.
+                if (counts[i] > 0 && counts[i].equals(counts[j])) {
                     int count = counts[j];
                     counts[j] = count-1;
                     deletions++;
